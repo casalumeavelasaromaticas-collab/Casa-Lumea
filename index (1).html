@@ -1,0 +1,1901 @@
+```html
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Casa Lumea — Velas Aromáticas Artesanais</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    /* =====================================================================
+       VARIÁVEIS DE ESTILO E IDENTIDADE ARTESANAL — CASA LUMEA
+       ===================================================================== */
+    :root {
+      --bg-cream: #FAF7F2;
+      --bg-card: #FFFDF9;
+      --bg-soft: #F2ECE1;
+      --coffee-dark: #3E2C23;
+      --coffee-mid: #5C4336;
+      --coffee-light: #8A6D5C;
+      --gold: #C5A059;
+      --gold-light: #E2C890;
+      --pine: #246346;
+      --pine-hover: #1A4B34;
+      --berry: #9E3B33;
+      --border-soft: rgba(62, 44, 35, 0.14);
+      --border-gold: rgba(197, 160, 89, 0.45);
+      --shadow-soft: 0 12px 32px rgba(62, 44, 35, 0.06);
+      --shadow-deep: 0 22px 50px rgba(34, 22, 16, 0.18);
+      --radius-card: 20px;
+      --radius-md: 12px;
+      --radius-pill: 999px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-cream);
+      color: var(--coffee-dark);
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4, .brand-font {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* =====================================================================
+       CABEÇALHO PÚBLICO LIMPO: LOGOTIPO E SACOLA
+       ===================================================================== */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(250, 247, 242, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .header-inner {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-btn {
+      background: transparent;
+      border: none;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      padding: 4px 0;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .brand-name {
+      font-size: 1.95rem;
+      font-weight: 700;
+      line-height: 1.05;
+      color: var(--coffee-dark);
+    }
+
+    .brand-tag {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--coffee-light);
+      margin-top: 2px;
+    }
+
+    .cart-btn {
+      background: var(--coffee-dark);
+      color: var(--bg-cream);
+      border: 1px solid var(--coffee-dark);
+      border-radius: var(--radius-pill);
+      padding: 10px 18px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: background 0.2s ease;
+    }
+
+    .cart-btn:hover {
+      background: var(--coffee-mid);
+    }
+
+    .cart-count {
+      background: var(--gold);
+      color: var(--coffee-dark);
+      font-weight: 700;
+      font-size: 0.76rem;
+      min-width: 22px;
+      height: 22px;
+      padding: 0 7px;
+      border-radius: var(--radius-pill);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* =====================================================================
+       BANNER HERO COM BORDA FILIGRANADA SUTIL
+       ===================================================================== */
+    .hero {
+      padding: 36px 0 24px;
+    }
+
+    .hero-box {
+      position: relative;
+      background: linear-gradient(180deg, var(--bg-card) 0%, var(--bg-soft) 100%);
+      border: 1px solid var(--border-gold);
+      border-radius: 26px;
+      padding: 48px 24px;
+      text-align: center;
+      box-shadow: var(--shadow-soft);
+      overflow: hidden;
+    }
+
+    .hero-box::before {
+      content: "";
+      position: absolute;
+      inset: 10px;
+      border: 1px solid rgba(197, 160, 89, 0.36);
+      border-radius: 20px;
+      pointer-events: none;
+    }
+
+    .filigree-corner {
+      position: absolute;
+      width: 64px;
+      height: 64px;
+      color: var(--gold);
+      opacity: 0.45;
+      pointer-events: none;
+    }
+
+    .fc-tl { top: 14px; left: 14px; }
+    .fc-tr { top: 14px; right: 14px; transform: scaleX(-1); }
+    .fc-bl { bottom: 14px; left: 14px; transform: scaleY(-1); }
+    .fc-br { bottom: 14px; right: 14px; transform: scale(-1, -1); }
+
+    .hero-kicker {
+      position: relative;
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+
+    .hero h1 {
+      position: relative;
+      font-size: clamp(2.15rem, 5vw, 3.35rem);
+      line-height: 1.12;
+      max-width: 720px;
+      margin: 0 auto 14px;
+      color: var(--coffee-dark);
+    }
+
+    .hero p {
+      position: relative;
+      max-width: 590px;
+      margin: 0 auto 22px;
+      color: var(--coffee-mid);
+      font-size: 0.96rem;
+    }
+
+    .primary-cta {
+      position: relative;
+      background: var(--coffee-dark);
+      color: var(--bg-cream);
+      border: 1px solid var(--coffee-dark);
+      border-radius: var(--radius-pill);
+      padding: 12px 26px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: background 0.2s ease;
+    }
+
+    .primary-cta:hover {
+      background: var(--coffee-mid);
+    }
+
+    .secondary-cta {
+      background: var(--bg-card);
+      color: var(--coffee-dark);
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius-pill);
+      padding: 12px 22px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .secondary-cta:hover {
+      background: var(--bg-soft);
+      border-color: var(--gold);
+    }
+
+    /* =====================================================================
+       VITRINE DE PRODUTOS
+       ===================================================================== */
+    .catalog-section {
+      padding: 32px 0 64px;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 24px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.9rem, 3.6vw, 2.45rem);
+      color: var(--coffee-dark);
+    }
+
+    .section-head span {
+      font-size: 0.88rem;
+      color: var(--coffee-light);
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(285px, 1fr));
+      gap: 22px;
+    }
+
+    .product-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-card);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-soft);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-gold);
+      box-shadow: var(--shadow-deep);
+    }
+
+    .media-frame {
+      position: relative;
+      background: linear-gradient(160deg, var(--bg-soft) 0%, #ECE3D3 100%);
+      aspect-ratio: 4 / 3;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      text-align: center;
+      border-bottom: 1px solid var(--border-soft);
+      cursor: pointer;
+      overflow: hidden;
+    }
+
+    .media-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: var(--radius-md);
+      transition: transform 0.35s ease;
+    }
+
+    .product-card:hover .media-frame img {
+      transform: scale(1.03);
+    }
+
+    .placeholder-badge {
+      display: inline-block;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--coffee-dark);
+      background: var(--gold-light);
+      padding: 4px 11px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 8px;
+      font-weight: 700;
+    }
+
+    .placeholder-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.35rem;
+      color: var(--coffee-dark);
+      margin-bottom: 4px;
+    }
+
+    .placeholder-sub {
+      font-size: 0.8rem;
+      color: var(--coffee-light);
+      max-width: 225px;
+    }
+
+    .view-switcher {
+      display: flex;
+      gap: 6px;
+      padding: 12px 16px 0;
+      flex-wrap: wrap;
+    }
+
+    .view-pill {
+      font-size: 0.74rem;
+      padding: 5px 11px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-soft);
+      background: var(--bg-cream);
+      color: var(--coffee-mid);
+      transition: all 0.18s ease;
+    }
+
+    .view-pill.active {
+      background: var(--coffee-dark);
+      border-color: var(--coffee-dark);
+      color: var(--bg-cream);
+      font-weight: 600;
+    }
+
+    .card-body {
+      padding: 14px 18px 20px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .card-meta {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+
+    .card-title {
+      font-size: 1.5rem;
+      line-height: 1.18;
+      margin-bottom: 6px;
+      cursor: pointer;
+      color: var(--coffee-dark);
+    }
+
+    .card-desc {
+      font-size: 0.88rem;
+      color: var(--coffee-mid);
+      margin-bottom: 12px;
+      flex: 1;
+    }
+
+    .card-actions-link {
+      background: none;
+      border: none;
+      color: var(--coffee-light);
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-align: left;
+      margin-bottom: 12px;
+      width: fit-content;
+    }
+
+    .card-actions-link:hover {
+      color: var(--coffee-dark);
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-soft);
+    }
+
+    .price-label {
+      display: block;
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--coffee-light);
+    }
+
+    .price {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.65rem;
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--coffee-dark);
+    }
+
+    .add-btn {
+      background: var(--coffee-dark);
+      color: var(--bg-cream);
+      border: 1px solid var(--coffee-dark);
+      border-radius: var(--radius-pill);
+      padding: 9px 16px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      transition: background 0.2s ease;
+    }
+
+    .add-btn:hover {
+      background: var(--coffee-mid);
+    }
+
+    /* =====================================================================
+       GAVETA DA SACOLA E MÉTODOS DE PAGAMENTO
+       ===================================================================== */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(34, 22, 16, 0.52);
+      display: none;
+      justify-content: flex-end;
+      z-index: 65;
+    }
+
+    .drawer-backdrop.open {
+      display: flex;
+    }
+
+    .drawer {
+      background: var(--bg-cream);
+      border-left: 1px solid var(--border-gold);
+      width: 100%;
+      max-width: 445px;
+      height: 100%;
+      padding: 22px 18px 28px;
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      box-shadow: var(--shadow-deep);
+    }
+
+    .drawer-head, .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-soft);
+      margin-bottom: 14px;
+      gap: 10px;
+    }
+
+    .close-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius-pill);
+      padding: 6px 13px;
+      color: var(--coffee-dark);
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .close-btn:hover {
+      background: var(--bg-soft);
+    }
+
+    .cart-items {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .cart-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .qty-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1px solid var(--border-gold);
+      background: var(--bg-soft);
+      color: var(--coffee-dark);
+      font-weight: 700;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .remove-btn {
+      background: transparent;
+      border: none;
+      color: var(--berry);
+      font-size: 0.74rem;
+      font-weight: 600;
+      text-decoration: underline;
+      margin-top: 3px;
+      padding: 0;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: var(--coffee-dark);
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-gold);
+      background: var(--bg-card);
+      color: var(--coffee-dark);
+      font-size: 0.88rem;
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 68px;
+    }
+
+    .payment-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--gold);
+      border-radius: 14px;
+      padding: 13px;
+      margin-bottom: 14px;
+      font-size: 0.85rem;
+    }
+
+    .payment-panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .payment-badge {
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      background: rgba(197, 160, 89, 0.24);
+      color: var(--coffee-dark);
+      padding: 3px 8px;
+      border-radius: var(--radius-pill);
+    }
+
+    .pix-key-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 8px;
+      background: var(--bg-cream);
+      padding: 9px 11px;
+      border-radius: 10px;
+      border: 1px solid var(--border-soft);
+      word-break: break-all;
+    }
+
+    .pix-key-text {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--coffee-dark);
+    }
+
+    .copy-btn {
+      background: var(--coffee-dark);
+      color: var(--bg-cream);
+      border: none;
+      border-radius: 8px;
+      padding: 7px 11px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: background 0.2s ease;
+    }
+
+    .copy-btn:hover {
+      background: var(--coffee-mid);
+    }
+
+    .summary-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin: 12px 0;
+    }
+
+    .summary-line {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.86rem;
+      color: var(--coffee-mid);
+      margin-bottom: 6px;
+    }
+
+    .total-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 1.05rem;
+      font-weight: 600;
+      padding-top: 8px;
+      border-top: 1px solid var(--border-soft);
+      color: var(--coffee-dark);
+    }
+
+    .total-value {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.85rem;
+      font-weight: 700;
+      color: var(--coffee-dark);
+    }
+
+    .whatsapp-btn {
+      width: 100%;
+      background: var(--pine);
+      color: #FFFFFF;
+      border: none;
+      border-radius: var(--radius-pill);
+      padding: 13px 18px;
+      font-size: 0.94rem;
+      font-weight: 700;
+      transition: background 0.2s ease;
+    }
+
+    .whatsapp-btn:hover {
+      background: var(--pine-hover);
+    }
+
+    /* =====================================================================
+       MODAIS DE DETALHES E PAINEL ADMINISTRATIVO OCULTO
+       ===================================================================== */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(34, 22, 16, 0.58);
+      backdrop-filter: blur(2px);
+      display: none;
+      z-index: 70;
+      padding: 16px;
+      overflow-y: auto;
+    }
+
+    .overlay.open {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      border-radius: 22px;
+      width: 100%;
+      max-width: 600px;
+      padding: 22px;
+      box-shadow: var(--shadow-deep);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal-card.admin-wide {
+      max-width: 800px;
+    }
+
+    .specs-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 10px 0 12px;
+    }
+
+    .spec-chip {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--coffee-mid);
+      background: var(--bg-soft);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-pill);
+      padding: 4px 11px;
+    }
+
+    .detail-qty-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--bg-cream);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 10px 14px;
+      margin: 12px 0;
+    }
+
+    .admin-section-box {
+      background: var(--bg-cream);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .admin-section-box.new-product-highlight {
+      border-color: var(--gold);
+      background: var(--bg-card);
+    }
+
+    .admin-section-box h4 {
+      font-size: 1.35rem;
+      margin-bottom: 10px;
+      color: var(--coffee-dark);
+    }
+
+    .admin-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .danger-btn {
+      background: rgba(158, 59, 51, 0.1);
+      color: var(--berry);
+      border: 1px solid rgba(158, 59, 51, 0.35);
+      border-radius: var(--radius-pill);
+      padding: 6px 12px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .danger-btn:hover {
+      background: rgba(158, 59, 51, 0.18);
+    }
+
+    .toast-msg {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(14px);
+      background: var(--coffee-dark);
+      color: var(--bg-cream);
+      border: 1px solid var(--gold);
+      border-radius: var(--radius-pill);
+      padding: 10px 18px;
+      font-size: 0.84rem;
+      font-weight: 500;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 95;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      max-width: 92vw;
+      text-align: center;
+      box-shadow: var(--shadow-deep);
+    }
+
+    .toast-msg.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    footer {
+      text-align: center;
+      padding: 28px 20px 42px;
+      font-size: 0.86rem;
+      color: var(--coffee-light);
+      border-top: 1px solid var(--border-soft);
+    }
+
+    @media (min-width: 600px) {
+      .admin-grid-2 {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .hero-box {
+        padding: 52px 34px;
+      }
+    }
+  </style>
+<style>
+/* Styles for the starter page. They only apply to its own classes. */
+.hello-page {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: #f5f2ed;
+  color: #1b1817;
+}
+
+.hello-card {
+  max-width: 28rem;
+  margin: 1.5rem;
+  padding: 2rem;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
+}
+
+.hello-card h1 {
+  margin-top: 0;
+  color: #c2560c;
+}
+
+.hello-card button {
+  padding: 0.6rem 1.2rem;
+  border: 0;
+  border-radius: 8px;
+  background: #fe9615;
+  color: #1b1817;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+</style>
+</head>
+<body>
+  <!-- Cabeçalho público limpo: apenas logotipo Casa Lumea e botão Sacola -->
+  <header>
+    <div class="container header-inner">
+      <button
+        type="button"
+        class="brand-btn"
+        id="logo-trigger"
+        onclick="handleLogoTap()"
+        aria-label="Casa Lumea"
+      >
+        <span class="brand-name brand-font">Casa Lumea</span>
+        <span class="brand-tag">Velas Aromáticas Artesanais</span>
+      </button>
+
+      <button type="button" class="cart-btn" onclick="toggleCart(true)" aria-label="Abrir sacola">
+        <span>Sacola</span>
+        <span class="cart-count" id="cart-count">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Banner Hero com borda filigranada delicada -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-box">
+          <svg class="filigree-corner fc-tl" viewBox="0 0 72 72" fill="none" stroke="currentColor" stroke-width="1.35" aria-hidden="true">
+            <path d="M8 38C8 18 18 8 38 8"></path>
+            <path d="M14 44C14 25 25 14 44 14"></path>
+            <circle cx="17" cy="17" r="2.8" fill="currentColor"></circle>
+            <path d="M17 17C24 15 29 20 27 27"></path>
+          </svg>
+          <svg class="filigree-corner fc-tr" viewBox="0 0 72 72" fill="none" stroke="currentColor" stroke-width="1.35" aria-hidden="true">
+            <path d="M8 38C8 18 18 8 38 8"></path>
+            <path d="M14 44C14 25 25 14 44 14"></path>
+            <circle cx="17" cy="17" r="2.8" fill="currentColor"></circle>
+            <path d="M17 17C24 15 29 20 27 27"></path>
+          </svg>
+          <svg class="filigree-corner fc-bl" viewBox="0 0 72 72" fill="none" stroke="currentColor" stroke-width="1.35" aria-hidden="true">
+            <path d="M8 38C8 18 18 8 38 8"></path>
+            <path d="M14 44C14 25 25 14 44 14"></path>
+            <circle cx="17" cy="17" r="2.8" fill="currentColor"></circle>
+            <path d="M17 17C24 15 29 20 27 27"></path>
+          </svg>
+          <svg class="filigree-corner fc-br" viewBox="0 0 72 72" fill="none" stroke="currentColor" stroke-width="1.35" aria-hidden="true">
+            <path d="M8 38C8 18 18 8 38 8"></path>
+            <path d="M14 44C14 25 25 14 44 14"></path>
+            <circle cx="17" cy="17" r="2.8" fill="currentColor"></circle>
+            <path d="M17 17C24 15 29 20 27 27"></path>
+          </svg>
+
+          <div class="hero-kicker">Aroma de Lavanda • 100ml</div>
+          <h1 class="brand-font">Luz suave e perfume que acolhe a casa</h1>
+          <p>
+            Velas artesanais de 100ml com aroma sereno de Lavanda no copo patê e nas quatro latas natalinas.
+          </p>
+          <button type="button" class="primary-cta" onclick="scrollToCatalog()">
+            Ver velas
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Catálogo de Velas -->
+    <section class="catalog-section" id="catalogo">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="brand-font">Catálogo Casa Lumea</h2>
+          <span id="catalog-counter">5 velas artesanais • 100ml • Lavanda</span>
+        </div>
+
+        <div class="products-grid" id="products-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal de Detalhes do Produto -->
+  <div class="overlay" id="detail-modal" onclick="closeOverlayOnBackdrop(event, 'detail-modal')">
+    <div class="modal-card" id="detail-modal-content"></div>
+  </div>
+
+  <!-- Gaveta Consolidada da Sacola e Formas de Pagamento -->
+  <div class="drawer-backdrop" id="cart-drawer" onclick="closeDrawerOnBackdrop(event)">
+    <aside class="drawer" aria-label="Sacola">
+      <div class="drawer-head">
+        <div>
+          <h3 class="brand-font" style="font-size: 1.65rem; line-height: 1.1;">Sacola</h3>
+          <span style="font-size: 0.76rem; color: var(--coffee-light);">Itens, pagamento e pedido pelo WhatsApp</span>
+        </div>
+        <button type="button" class="close-btn" onclick="toggleCart(false)">Fechar</button>
+      </div>
+
+      <div class="cart-items" id="cart-items"></div>
+
+      <div class="form-group">
+        <label for="customer-name">Seu nome</label>
+        <input type="text" id="customer-name" placeholder="Ex: Marina Oliveira" />
+      </div>
+
+      <div class="form-group">
+        <label for="delivery-type">Retirada ou entrega</label>
+        <select id="delivery-type">
+          <option value="Retirada / A combinar">Retirada / A combinar</option>
+          <option value="Entrega local">Entrega local</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="payment-method">Forma de pagamento</label>
+        <select id="payment-method" onchange="renderPaymentPanel()">
+          <option value="Pix" selected>Pix</option>
+          <option value="Cartão (a combinar)">Cartão (a combinar)</option>
+          <option value="Dinheiro">Dinheiro</option>
+        </select>
+      </div>
+
+      <div class="payment-panel" id="payment-panel"></div>
+
+      <div class="summary-box">
+        <div class="summary-line">
+          <span>Subtotal</span>
+          <span id="cart-subtotal">R$ 0,00</span>
+        </div>
+        <div class="total-row">
+          <span>Total</span>
+          <span class="total-value" id="cart-total">R$ 0,00</span>
+        </div>
+      </div>
+
+      <button type="button" class="whatsapp-btn" onclick="sendOrderToWhatsApp()">
+        Enviar pedido pelo WhatsApp
+      </button>
+    </aside>
+  </div>
+
+  <!-- Modal Oculto de Acesso e Painel Administrativo -->
+  <div class="overlay" id="admin-modal" onclick="closeOverlayOnBackdrop(event, 'admin-modal')">
+    <div class="modal-card admin-wide" id="admin-modal-content"></div>
+  </div>
+
+  <div class="toast-msg" id="toast-msg" role="status" aria-live="polite"></div>
+
+  <footer>
+    <div class="container">
+      <strong>Casa Lumea</strong> — Velas aromáticas artesanais • 100ml • Lavanda.
+    </div>
+  </footer>
+
+  <script>
+    /* =====================================================================
+       ESTADO INICIAL E PERSISTÊNCIA EM LOCALSTORAGE
+       ===================================================================== */
+    const STORAGE_KEY = 'casa_lumea_store_v3';
+
+    const DEFAULT_STATE = {
+      whatsappNumber: '5519999999999',
+      pixKey: 'casalumea@pix.com.br',
+      pixRecipient: 'Casa Lumea',
+      adminPass: 'lumea2026',
+      products: [
+        {
+          id: 'copo-pate-lavanda-100',
+          name: 'Copo Patê — Lavanda',
+          subtitle: 'Linha Clássica • 100ml',
+          scent: 'Lavanda',
+          volume: '100ml',
+          price: 38.00,
+          badge: 'Copo Patê 100ml',
+          description: 'Vela artesanal de 100ml com aroma sereno de Lavanda em copo patê, ideal para perfumar e acolher ambientes.',
+          views: [
+            { label: 'Lateral + Tampa', src: '' },
+            { label: 'Vista Superior', src: '' }
+          ]
+        },
+        {
+          id: 'lata-natal-01-lavanda-100',
+          name: 'Lata Natalina 01 — Lavanda',
+          subtitle: 'Edição de Natal • 100ml',
+          scent: 'Lavanda',
+          volume: '100ml',
+          price: 42.00,
+          badge: 'Lata Natal 01',
+          description: 'Vela artesanal natalina de 100ml com aroma de Lavanda em lata decorativa — Edição 01.',
+          views: [
+            { label: 'Lateral + Tampa', src: '' },
+            { label: 'Tampa / Cera', src: '' }
+          ]
+        },
+        {
+          id: 'lata-natal-02-lavanda-100',
+          name: 'Lata Natalina 02 — Lavanda',
+          subtitle: 'Edição de Natal • 100ml',
+          scent: 'Lavanda',
+          volume: '100ml',
+          price: 42.00,
+          badge: 'Lata Natal 02',
+          description: 'Vela artesanal natalina de 100ml com aroma de Lavanda em lata decorativa — Edição 02.',
+          views: [
+            { label: 'Lateral + Tampa', src: '' },
+            { label: 'Tampa / Cera', src: '' }
+          ]
+        },
+        {
+          id: 'lata-natal-03-lavanda-100',
+          name: 'Lata Natalina 03 — Lavanda',
+          subtitle: 'Edição de Natal • 100ml',
+          scent: 'Lavanda',
+          volume: '100ml',
+          price: 42.00,
+          badge: 'Lata Natal 03',
+          description: 'Vela artesanal natalina de 100ml com aroma de Lavanda em lata decorativa — Edição 03.',
+          views: [
+            { label: 'Lateral + Tampa', src: '' },
+            { label: 'Tampa / Cera', src: '' }
+          ]
+        },
+        {
+          id: 'lata-natal-04-lavanda-100',
+          name: 'Lata Natalina 04 — Lavanda',
+          subtitle: 'Edição de Natal • 100ml',
+          scent: 'Lavanda',
+          volume: '100ml',
+          price: 42.00,
+          badge: 'Lata Natal 04',
+          description: 'Vela artesanal natalina de 100ml com aroma de Lavanda em lata decorativa — Edição 04.',
+          views: [
+            { label: 'Lateral + Tampa', src: '' },
+            { label: 'Tampa / Cera', src: '' }
+          ]
+        }
+      ]
+    };
+
+    function cloneDefault() {
+      return JSON.parse(JSON.stringify(DEFAULT_STATE));
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return cloneDefault();
+        const parsed = JSON.parse(raw);
+        const base = cloneDefault();
+        return {
+          whatsappNumber: typeof parsed.whatsappNumber === 'string' ? parsed.whatsappNumber : base.whatsappNumber,
+          pixKey: typeof parsed.pixKey === 'string' ? parsed.pixKey : base.pixKey,
+          pixRecipient: typeof parsed.pixRecipient === 'string' && parsed.pixRecipient.trim() ? parsed.pixRecipient : base.pixRecipient,
+          adminPass: typeof parsed.adminPass === 'string' && parsed.adminPass.trim() ? parsed.adminPass : base.adminPass,
+          products: Array.isArray(parsed.products) && parsed.products.length ? parsed.products : base.products
+        };
+      } catch (err) {
+        return cloneDefault();
+      }
+    }
+
+    let store = loadState();
+    let cart = {};
+    let activeView = {};
+    let detailState = { productId: null, viewIdx: 0, qty: 1 };
+    let logoTaps = 0;
+    let tapResetTimer = null;
+    let toastTimer = null;
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
+      } catch (err) {
+        showToast('Aviso: não foi possível salvar no armazenamento local.');
+      }
+    }
+
+    function formatBRL(val) {
+      const num = Number.isFinite(Number(val)) ? Number(val) : 0;
+      return `R$ ${num.toFixed(2).replace('.', ',')}`;
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function showToast(message) {
+      const el = document.getElementById('toast-msg');
+      if (!el) return;
+      el.textContent = message;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.remove('show');
+      }, 2300);
+    }
+
+    function scrollToCatalog() {
+      const el = document.getElementById('catalogo');
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    /* =====================================================================
+       RENDERIZAÇÃO DA VITRINE E ALTERNÂNCIA DE VISTAS
+       ===================================================================== */
+    function renderMediaBlock(product, viewIndex) {
+      const views = Array.isArray(product.views) && product.views.length
+        ? product.views
+        : [{ label: 'Lateral + Tampa', src: '' }, { label: 'Vista Superior', src: '' }];
+      const cur = views[viewIndex] || views[0];
+      if (cur && cur.src) {
+        return `<img src="${escapeHtml(cur.src)}" alt="${escapeHtml(product.name)} - ${escapeHtml(cur.label)}" />`;
+      }
+      return `
+        <span class="placeholder-badge">${escapeHtml(product.badge || `${product.volume || '100ml'} • ${product.scent || 'Lavanda'}`)}</span>
+        <div class="placeholder-title">${escapeHtml(cur.label || 'Vista')}</div>
+        <div class="placeholder-sub">${escapeHtml(product.name)}</div>
+      `;
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById('products-grid');
+      const counter = document.getElementById('catalog-counter');
+      if (counter) {
+        counter.textContent = `${store.products.length} ${store.products.length === 1 ? 'vela artesanal' : 'velas artesanais'} • 100ml • Lavanda`;
+      }
+
+      grid.innerHTML = store.products.map((p) => {
+        const views = Array.isArray(p.views) && p.views.length
+          ? p.views
+          : [{ label: 'Lateral + Tampa', src: '' }, { label: 'Vista Superior', src: '' }];
+        const idx = Math.min(activeView[p.id] || 0, views.length - 1);
+
+        const pills = views.map((v, i) => `
+          <button
+            type="button"
+            class="view-pill ${i === idx ? 'active' : ''}"
+            onclick="setView('${escapeHtml(p.id)}', ${i})"
+          >${escapeHtml(v.label)}</button>
+        `).join('');
+
+        return `
+          <article class="product-card">
+            <div class="media-frame" onclick="openProductDetail('${escapeHtml(p.id)}')">
+              ${renderMediaBlock(p, idx)}
+            </div>
+            <div class="view-switcher">${pills}</div>
+            <div class="card-body">
+              <div class="card-meta">${escapeHtml(p.subtitle || `${p.volume || '100ml'} • ${p.scent || 'Lavanda'}`)}</div>
+              <h3 class="card-title brand-font" onclick="openProductDetail('${escapeHtml(p.id)}')">${escapeHtml(p.name)}</h3>
+              <p class="card-desc">${escapeHtml(p.description)}</p>
+              <button type="button" class="card-actions-link" onclick="openProductDetail('${escapeHtml(p.id)}')">
+                Ver detalhes
+              </button>
+              <div class="card-footer">
+                <div>
+                  <span class="price-label">Valor unitário</span>
+                  <span class="price">${formatBRL(p.price)}</span>
+                </div>
+                <button type="button" class="add-btn" onclick="addToCart('${escapeHtml(p.id)}', 1)">
+                  Adicionar à Sacola
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      updateCartUI();
+    }
+
+    function setView(id, idx) {
+      activeView[id] = idx;
+      renderProducts();
+    }
+
+    /* =====================================================================
+       MODAL DE DETALHES DO PRODUTO
+       ===================================================================== */
+    function openProductDetail(id) {
+      const p = store.products.find((item) => item.id === id);
+      if (!p) return;
+      detailState = {
+        productId: id,
+        viewIdx: activeView[id] || 0,
+        qty: 1
+      };
+      renderDetailModal();
+      document.getElementById('detail-modal').classList.add('open');
+    }
+
+    function renderDetailModal() {
+      const p = store.products.find((item) => item.id === detailState.productId);
+      if (!p) return;
+      const views = Array.isArray(p.views) && p.views.length
+        ? p.views
+        : [{ label: 'Lateral + Tampa', src: '' }, { label: 'Vista Superior', src: '' }];
+      const idx = Math.min(detailState.viewIdx, views.length - 1);
+
+      const pills = views.map((v, i) => `
+        <button
+          type="button"
+          class="view-pill ${i === idx ? 'active' : ''}"
+          onclick="detailState.viewIdx = ${i}; activeView['${escapeHtml(p.id)}'] = ${i}; renderDetailModal(); renderProducts();"
+        >${escapeHtml(v.label)}</button>
+      `).join('');
+
+      document.getElementById('detail-modal-content').innerHTML = `
+        <div class="modal-head">
+          <div>
+            <span style="font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.14em; color: var(--gold);">
+              ${escapeHtml(p.subtitle || `${p.volume || '100ml'} • ${p.scent || 'Lavanda'}`)}
+            </span>
+            <h3 class="brand-font" style="font-size: 1.75rem; line-height: 1.1;">${escapeHtml(p.name)}</h3>
+          </div>
+          <button type="button" class="close-btn" onclick="closeOverlay('detail-modal')">Fechar</button>
+        </div>
+
+        <div class="media-frame" style="border-radius: 14px; border: 1px solid var(--border-soft); cursor: default;">
+          ${renderMediaBlock(p, idx)}
+        </div>
+
+        <div class="view-switcher" style="padding: 10px 0 2px;">${pills}</div>
+
+        <div class="specs-strip">
+          <span class="spec-chip">Volume: ${escapeHtml(p.volume || '100ml')}</span>
+          <span class="spec-chip">Aroma: ${escapeHtml(p.scent || 'Lavanda')}</span>
+        </div>
+
+        <p style="color: var(--coffee-mid); margin: 8px 0 12px; font-size: 0.92rem;">${escapeHtml(p.description)}</p>
+
+        <div class="detail-qty-box">
+          <span style="font-size: 0.86rem; font-weight: 600;">Quantidade</span>
+          <div class="qty-controls">
+            <button type="button" class="qty-btn" onclick="changeDetailQty(-1)">-</button>
+            <span style="min-width: 24px; text-align: center; font-weight: 700;">${detailState.qty}</span>
+            <button type="button" class="qty-btn" onclick="changeDetailQty(1)">+</button>
+          </div>
+        </div>
+
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding-top: 10px; border-top: 1px solid var(--border-soft);">
+          <span class="price" style="font-size: 1.6rem;">${formatBRL(p.price * detailState.qty)}</span>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <button
+              type="button"
+              class="secondary-cta"
+              style="padding: 9px 16px;"
+              onclick="addToCart('${escapeHtml(p.id)}', detailState.qty); closeOverlay('detail-modal');"
+            >
+              Adicionar à Sacola
+            </button>
+            <button
+              type="button"
+              class="primary-cta"
+              style="padding: 9px 18px;"
+              onclick="addToCart('${escapeHtml(p.id)}', detailState.qty); closeOverlay('detail-modal'); toggleCart(true);"
+            >
+              Adicionar e abrir Sacola
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function changeDetailQty(delta) {
+      detailState.qty = Math.max(1, detailState.qty + delta);
+      renderDetailModal();
+    }
+
+    /* =====================================================================
+       SACOLA, MÉTODOS DE PAGAMENTO E ENVIO PARA WHATSAPP
+       ===================================================================== */
+    function addToCart(id, qty) {
+      const p = store.products.find((item) => item.id === id);
+      if (!p) return;
+      const amount = Math.max(1, Number(qty) || 1);
+      cart[id] = (cart[id] || 0) + amount;
+      updateCartUI();
+      showToast(`${amount}x ${p.name} adicionado à sacola.`);
+    }
+
+    function changeQty(id, delta) {
+      const next = (cart[id] || 0) + delta;
+      if (next <= 0) delete cart[id];
+      else cart[id] = next;
+      updateCartUI();
+    }
+
+    function removeCartItem(id) {
+      delete cart[id];
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const container = document.getElementById('cart-items');
+      const countEl = document.getElementById('cart-count');
+      const subtotalEl = document.getElementById('cart-subtotal');
+      const totalEl = document.getElementById('cart-total');
+
+      const entries = Object.entries(cart).filter(([id, q]) => q > 0 && store.products.some((p) => p.id === id));
+      const totalQty = entries.reduce((sum, [, q]) => sum + q, 0);
+      countEl.textContent = totalQty;
+
+      if (!entries.length) {
+        container.innerHTML = `
+          <div style="background: var(--bg-card); border: 1px solid var(--border-soft); border-radius: 12px; padding: 18px; text-align: center;">
+            <p style="font-size: 0.88rem; color: var(--coffee-light);">Sua sacola está vazia no momento.</p>
+          </div>
+        `;
+        subtotalEl.textContent = formatBRL(0);
+        totalEl.textContent = formatBRL(0);
+        return;
+      }
+
+      let total = 0;
+      container.innerHTML = entries.map(([id, qty]) => {
+        const p = store.products.find((item) => item.id === id);
+        const line = Number(p.price || 0) * qty;
+        total += line;
+        return `
+          <div class="cart-item">
+            <div>
+              <strong style="font-size: 0.9rem;">${escapeHtml(p.name)}</strong><br />
+              <span style="font-size: 0.78rem; color: var(--coffee-light);">${escapeHtml(p.volume || '100ml')} • ${formatBRL(line)}</span><br />
+              <button type="button" class="remove-btn" onclick="removeCartItem('${escapeHtml(id)}')">Remover</button>
+            </div>
+            <div class="qty-controls">
+              <button type="button" class="qty-btn" onclick="changeQty('${escapeHtml(id)}', -1)">-</button>
+              <span style="min-width: 20px; text-align: center; font-weight: 700;">${qty}</span>
+              <button type="button" class="qty-btn" onclick="changeQty('${escapeHtml(id)}', 1)">+</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      subtotalEl.textContent = formatBRL(total);
+      totalEl.textContent = formatBRL(total);
+    }
+
+    function renderPaymentPanel() {
+      const method = document.getElementById('payment-method').value;
+      const panel = document.getElementById('payment-panel');
+
+      if (method === 'Pix') {
+        panel.innerHTML = `
+          <div class="payment-panel-header">
+            <strong style="color: var(--pine);">Pagamento via Pix</strong>
+            <span class="payment-badge">Destaque</span>
+          </div>
+          <div style="font-size: 0.8rem; color: var(--coffee-mid);">
+            Favorecido: <strong>${escapeHtml(store.pixRecipient || 'Casa Lumea')}</strong>
+          </div>
+          <div class="pix-key-line">
+            <span class="pix-key-text" id="pix-key-display">${escapeHtml(store.pixKey || 'Chave não configurada')}</span>
+            <button type="button" class="copy-btn" id="copy-pix-btn" onclick="copyPixKey()">Copiar chave Pix</button>
+          </div>
+        `;
+      } else if (method === 'Cartão (a combinar)') {
+        panel.innerHTML = `
+          <div class="payment-panel-header">
+            <strong>Cartão (a combinar)</strong>
+            <span class="payment-badge">WhatsApp</span>
+          </div>
+          <p style="font-size: 0.8rem; color: var(--coffee-mid);">
+            As condições e opções de cartão serão combinadas diretamente no WhatsApp.
+          </p>
+        `;
+      } else {
+        panel.innerHTML = `
+          <div class="payment-panel-header">
+            <strong>Dinheiro</strong>
+            <span class="payment-badge">Presencial</span>
+          </div>
+          <p style="font-size: 0.8rem; color: var(--coffee-mid);">
+            Pagamento em dinheiro na retirada ou entrega local.
+          </p>
+        `;
+      }
+    }
+
+    function toggleCart(open) {
+      updateCartUI();
+      renderPaymentPanel();
+      document.getElementById('cart-drawer').classList.toggle('open', open);
+    }
+
+    function copyPixKey() {
+      const key = (store.pixKey || '').trim();
+      if (!key) {
+        showToast('Nenhuma chave Pix cadastrada.');
+        return;
+      }
+
+      const onSuccess = () => {
+        const btn = document.getElementById('copy-pix-btn');
+        if (btn) {
+          const prev = btn.textContent;
+          btn.textContent = 'Copiada!';
+          setTimeout(() => { btn.textContent = prev; }, 2000);
+        }
+        showToast('Chave Pix copiada!');
+      };
+
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        navigator.clipboard.writeText(key).then(onSuccess).catch(() => fallbackCopy(key, onSuccess));
+      } else {
+        fallbackCopy(key, onSuccess);
+      }
+    }
+
+    function fallbackCopy(text, onSuccess) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        onSuccess();
+      } catch (e) {
+        showToast('Copie a chave Pix exibida na sacola.');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function sendOrderToWhatsApp() {
+      const entries = Object.entries(cart).filter(([id, q]) => q > 0 && store.products.some((p) => p.id === id));
+      if (!entries.length) {
+        showToast('Adicione pelo menos uma vela na sacola.');
+        return;
+      }
+
+      const name = document.getElementById('customer-name').value.trim() || 'Não informado';
+      const delivery = document.getElementById('delivery-type').value;
+      const payment = document.getElementById('payment-method').value;
+
+      let total = 0;
+      const lines = entries.map(([id, qty]) => {
+        const p = store.products.find((item) => item.id === id);
+        const line = Number(p.price || 0) * qty;
+        total += line;
+        return `• ${qty}x ${p.name} (${p.volume || '100ml'}, ${p.scent || 'Lavanda'}) — ${formatBRL(line)}`;
+      });
+
+      const msgLines = [
+        'Olá, *Casa Lumea*! Gostaria de fazer meu pedido:',
+        '',
+        ...lines,
+        '',
+        `*Total:* ${formatBRL(total)}`,
+        `*Nome:* ${name}`,
+        `*Retirada / Entrega:* ${delivery}`,
+        `*Forma de pagamento:* ${payment}`
+      ];
+
+      if (payment === 'Pix') {
+        msgLines.push(`*Favorecido Pix:* ${store.pixRecipient || 'Casa Lumea'}`);
+        msgLines.push(`*Chave Pix:* ${store.pixKey || 'A combinar'}`);
+      }
+
+      const phone = String(store.whatsappNumber || '').replace(/\D/g, '');
+      const url = `https://wa.me/${phone}?text=${encodeURIComponent(msgLines.join('\n'))}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+
+    function closeOverlay(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    function closeOverlayOnBackdrop(e, id) {
+      if (e.target.id === id) closeOverlay(id);
+    }
+
+    function closeDrawerOnBackdrop(e) {
+      if (e.target.id === 'cart-drawer') toggleCart(false);
+    }
+
+    /* =====================================================================
+       PAINEL ADMINISTRATIVO OCULTO (5 TOQUES RÁPIDOS NO LOGOTIPO)
+       ===================================================================== */
+    function handleLogoTap() {
+      logoTaps += 1;
+      clearTimeout(tapResetTimer);
+      tapResetTimer = setTimeout(() => { logoTaps = 0; }, 1600);
+
+      if (logoTaps >= 5) {
+        logoTaps = 0;
+        clearTimeout(tapResetTimer);
+        openAdminLogin();
+      }
+    }
+
+    function openAdminLogin() {
+      document.getElementById('admin-modal-content').innerHTML = `
+        <div class="modal-head">
+          <h3 class="brand-font" style="font-size: 1.65rem;">Acesso da Loja</h3>
+          <button type="button" class="close-btn" onclick="closeOverlay('admin-modal')">Fechar</button>
+        </div>
+        <div class="form-group">
+          <label for="admin-pass-input">Senha</label>
+          <input
+            type="password"
+            id="admin-pass-input"
+            placeholder="Digite a senha"
+            onkeydown="if(event.key==='Enter') checkAdminPass();"
+          />
+        </div>
+        <button type="button" class="primary-cta" style="width: 100%;" onclick="checkAdminPass()">
+          Entrar
+        </button>
+      `;
+      document.getElementById('admin-modal').classList.add('open');
+      setTimeout(() => {
+        const inp = document.getElementById('admin-pass-input');
+        if (inp) inp.focus();
+      }, 60);
+    }
+
+    function checkAdminPass() {
+      const val = document.getElementById('admin-pass-input').value;
+      if (val === store.adminPass) {
+        renderAdminPanel();
+      } else {
+        showToast('Senha incorreta.');
+      }
+    }
+
+    function renderAdminPanel() {
+      const rows = store.products.map((p, idx) => `
+        <div class="admin-section-box">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px;">
+            <strong>${escapeHtml(p.name)}</strong>
+            <button type="button" class="danger-btn" onclick="removeProductFromAdmin(${idx})">Excluir</button>
+          </div>
+          <div class="admin-grid-2">
+            <div class="form-group">
+              <label>Nome</label>
+              <input type="text" id="adm-name-${idx}" value="${escapeHtml(p.name)}" />
+            </div>
+            <div class="form-group">
+              <label>Preço (R$)</label>
+              <input type="number" step="0.01" min="0" id="adm-price-${idx}" value="${Number(p.price || 0)}" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Descrição</label>
+            <input type="text" id="adm-desc-${idx}" value="${escapeHtml(p.description || '')}" />
+          </div>
+          <div class="admin-grid-2">
+            <div class="form-group">
+              <label>URL foto 1 (${escapeHtml((p.views && p.views[0] && p.views[0].label) || 'Lateral + Tampa')})</label>
+              <input type="text" id="adm-img0-${idx}" value="${escapeHtml((p.views && p.views[0] && p.views[0].src) || '')}" placeholder="https://..." />
+            </div>
+            <div class="form-group">
+              <label>URL foto 2 (${escapeHtml((p.views && p.views[1] && p.views[1].label) || 'Vista Superior')})</label>
+              <input type="text" id="adm-img1-${idx}" value="${escapeHtml((p.views && p.views[1] && p.views[1].src) || '')}" placeholder="https://..." />
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      document.getElementById('admin-modal-content').innerHTML = `
+        <div class="modal-head">
+          <div>
+            <span style="font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.14em; color: var(--gold);">
+              Painel Oculto • Casa Lumea
+            </span>
+            <h3 class="brand-font" style="font-size: 1.7rem; line-height: 1.1;">Gerenciar Catálogo e Loja</h3>
+          </div>
+          <button type="button" class="close-btn" onclick="closeOverlay('admin-modal')">Fechar</button>
+        </div>
+
+        <div class="admin-section-box">
+          <h4>WhatsApp, Pix e Senha</h4>
+          <div class="admin-grid-2">
+            <div class="form-group">
+              <label for="adm-whatsapp">WhatsApp (DDD + número)</label>
+              <input type="text" id="adm-whatsapp" value="${escapeHtml(store.whatsappNumber)}" />
+            </div>
+            <div class="form-group">
+              <label for="adm-pix-recipient">Favorecido Pix</label>
+              <input type="text" id="adm-pix-recipient" value="${escapeHtml(store.pixRecipient)}" />
+            </div>
+            <div class="form-group">
+              <label for="adm-pix-key">Chave Pix</label>
+              <input type="text" id="adm-pix-key" value="${escapeHtml(store.pixKey)}" />
+            </div>
+            <div class="form-group">
+              <label for="adm-new-pass">Senha do painel</label>
+              <input type="text" id="adm-new-pass" value="${escapeHtml(store.adminPass)}" />
+            </div>
+          </div>
+        </div>
+
+        <div class="admin-section-box new-product-highlight">
+          <h4>Adicionar Novo Produto</h4>
+          <div class="admin-grid-2">
+            <div class="form-group">
+              <label for="new-prod-name">Nome da vela</label>
+              <input type="text" id="new-prod-name" placeholder="Ex: Lata Natalina 05 — Lavanda" />
+            </div>
+            <div class="form-group">
+              <label for="new-prod-price">Preço (R$)</label>
+              <input type="number" step="0.01" min="0" id="new-prod-price" placeholder="42.00" />
+            </div>
+            <div class="form-group">
+              <label for="new-prod-subtitle">Subtítulo / Linha</label>
+              <input type="text" id="new-prod-subtitle" value="Edição Especial • 100ml" />
+            </div>
+            <div class="form-group">
+              <label for="new-prod-scent-vol">Aroma e volume</label>
+              <input type="text" id="new-prod-scent-vol" value="Lavanda • 100ml" />
+            </div>
+            <div class="form-group">
+              <label for="new-prod-img1">URL da foto 1 (Lateral + Tampa)</label>
+              <input type="text" id="new-prod-img1" placeholder="https://..." />
+            </div>
+            <div class="form-group">
+              <label for="new-prod-img2">URL da foto 2 (Vista Superior)</label>
+              <input type="text" id="new-prod-img2" placeholder="https://..." />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="new-prod-desc">Descrição</label>
+            <textarea id="new-prod-desc" placeholder="Vela artesanal de 100ml com aroma de Lavanda."></textarea>
+          </div>
+          <button type="button" class="secondary-cta" onclick="addNewProductFromAdmin()">
+            + Adicionar produto ao catálogo
+          </button>
+        </div>
+
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin: 12px 0 10px; flex-wrap: wrap;">
+          <strong>Produtos cadastrados (${store.products.length})</strong>
+          <button type="button" class="danger-btn" onclick="resetStoreDefaults()">Restaurar catálogo padrão</button>
+        </div>
+
+        ${rows}
+
+        <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px;">
+          <button type="button" class="primary-cta" onclick="saveAdminChanges()">Salvar todas as alterações</button>
+          <button type="button" class="secondary-cta" onclick="closeOverlay('admin-modal')">Fechar</button>
+        </div>
+      `;
+    }
+
+    function collectStoreSettingsFromForm() {
+      const waEl = document.getElementById('adm-whatsapp');
+      const recEl = document.getElementById('adm-pix-recipient');
+      const pixEl = document.getElementById('adm-pix-key');
+      const passEl = document.getElementById('adm-new-pass');
+
+      if (waEl) store.whatsappNumber = waEl.value.trim();
+      if (recEl) store.pixRecipient = recEl.value.trim() || 'Casa Lumea';
+      if (pixEl) store.pixKey = pixEl.value.trim();
+      if (passEl && passEl.value.trim()) store.adminPass = passEl.value.trim();
+    }
+
+    function collectProductEditsFromForm() {
+      store.products.forEach((p, idx) => {
+        const nEl = document.getElementById(`adm-name-${idx}`);
+        const prEl = document.getElementById(`adm-price-${idx}`);
+        const descEl = document.getElementById(`adm-desc-${idx}`);
+        const img0El = document.getElementById(`adm-img0-${idx}`);
+        const img1El = document.getElementById(`adm-img1-${idx}`);
+
+        if (nEl && nEl.value.trim()) p.name = nEl.value.trim();
+        if (prEl) {
+          const val = parseFloat(prEl.value);
+          if (!Number.isNaN(val) && val >= 0) p.price = val;
+        }
+        if (descEl) p.description = descEl.value.trim();
+
+        const v0Label = (p.views && p.views[0] && p.views[0].label) || 'Lateral + Tampa';
+        const v1Label = (p.views && p.views[1] && p.views[1].label) || 'Vista Superior';
+        p.views = [
+          { label: v0Label, src: img0El ? img0El.value.trim() : '' },
+          { label: v1Label, src: img1El ? img1El.value.trim() : '' }
+        ];
+      });
+    }
+
+    function addNewProductFromAdmin() {
+      collectStoreSettingsFromForm();
+      collectProductEditsFromForm();
+
+      const name = document.getElementById('new-prod-name').value.trim();
+      const priceVal = parseFloat(document.getElementById('new-prod-price').value);
+      const subtitle = document.getElementById('new-prod-subtitle').value.trim() || '100ml • Lavanda';
+      const scentVol = document.getElementById('new-prod-scent-vol').value.trim();
+      const img1 = document.getElementById('new-prod-img1').value.trim();
+      const img2 = document.getElementById('new-prod-img2').value.trim();
+      const desc = document.getElementById('new-prod-desc').value.trim() || 'Vela artesanal de 100ml com aroma de Lavanda.';
+
+      if (!name) {
+        showToast('Informe o nome do novo produto.');
+        return;
+      }
+      if (Number.isNaN(priceVal) || priceVal < 0) {
+        showToast('Informe um preço válido.');
+        return;
+      }
+
+      let scent = 'Lavanda';
+      let volume = '100ml';
+      if (scentVol) {
+        const parts = scentVol.split('•').map((s) => s.trim()).filter(Boolean);
+        if (parts.length >= 2) {
+          scent = parts[0];
+          volume = parts[1];
+        } else if (parts.length === 1) {
+          if (parts[0].toLowerCase().includes('ml')) volume = parts[0];
+          else scent = parts[0];
+        }
+      }
+
+      const newProduct = {
+        id: `vela-${Date.now()}-${Math.floor(Math.random() * 1000)}`,
+        name,
+        subtitle,
+        scent,
+        volume,
+        price: priceVal,
+        badge: `${volume} • ${scent}`,
+        description: desc,
+        views: [
+          { label: 'Lateral + Tampa', src: img1 },
+          { label: 'Vista Superior', src: img2 }
+        ]
+      };
+
+      store.products.push(newProduct);
+      saveState();
+      renderProducts();
+      renderAdminPanel();
+      showToast(`"${name}" adicionado ao catálogo!`);
+    }
+
+    function removeProductFromAdmin(idx) {
+      collectStoreSettingsFromForm();
+      collectProductEditsFromForm();
+      const removed = store.products[idx];
+      if (removed) delete cart[removed.id];
+      store.products.splice(idx, 1);
+      saveState();
+      renderProducts();
+      renderAdminPanel();
+      showToast('Produto removido.');
+    }
+
+    function saveAdminChanges() {
+      collectStoreSettingsFromForm();
+      collectProductEditsFromForm();
+      saveState();
+      renderProducts();
+      renderPaymentPanel();
+      closeOverlay('admin-modal');
+      showToast('Alterações salvas!');
+    }
+
+    function resetStoreDefaults() {
+      localStorage.removeItem(STORAGE_KEY);
+      store = cloneDefault();
+      cart = {};
+      activeView = {};
+      renderProducts();
+      renderPaymentPanel();
+      closeOverlay('admin-modal');
+      showToast('Catálogo padrão restaurado.');
+    }
+
+    renderProducts();
+    renderPaymentPanel();
+  </script>
+<script>
+// Script for the starter page. It does nothing if the button isn't there.
+const button = document.getElementById('greet');
+const message = document.getElementById('message');
+let clicks = 0;
+
+if (button && message) {
+  button.addEventListener('click', () => {
+    clicks += 1;
+    message.textContent = `Hello! You clicked ${clicks} time${clicks === 1 ? '' : 's'}.`;
+    console.log('Button clicked', clicks);
+  });
+}
+
+</script>
+</body>
+</html>
+```
