@@ -1,0 +1,1978 @@
+```html
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title id="pageTitle">Casa Lumea — Velas Aromáticas Artesanais</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    /* =====================================================================
+       IDENTIDADE VISUAL & DESIGN TOKENS — CASA LUMEA
+       ===================================================================== */
+    :root {
+      --bg: #FAF7F2;
+      --card: #FFFDF9;
+      --soft: #F2ECE1;
+      --ink: #3E2C23;
+      --muted: #6E5547;
+      --gold: #B88B3A;
+      --gold-light: #E5D3AD;
+      --border: #E6DEC8;
+      --pine: #236B49;
+      --soldout-bg: #5C473C;
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    /* =====================================================================
+       CABEÇALHO FIXO
+       ===================================================================== */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 20px;
+      background: rgba(255, 253, 249, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand-btn {
+      background: none;
+      border: none;
+      padding: 4px 0;
+      text-align: left;
+      cursor: pointer;
+      color: var(--ink);
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .brand-name {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.65rem;
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: 0.02em;
+      display: block;
+    }
+
+    .brand-sub {
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      display: block;
+      margin-top: 2px;
+    }
+
+    .btn {
+      background: var(--ink);
+      color: var(--bg);
+      border: none;
+      border-radius: 999px;
+      padding: 10px 16px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+
+    .btn:hover:not(:disabled) {
+      opacity: 0.92;
+    }
+
+    .btn:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+
+    .btn:disabled,
+    .btn-soldout {
+      background: #D9CFC1;
+      color: #6B5B51;
+      cursor: not-allowed;
+      opacity: 0.85;
+    }
+
+    .btn-soft {
+      background: var(--soft);
+      color: var(--ink);
+      border: 1px solid var(--gold-light);
+      border-radius: 999px;
+      padding: 8px 13px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-soft:hover {
+      background: color-mix(in srgb, var(--soft) 84%, var(--gold) 16%);
+    }
+
+    .btn-soft.active {
+      background: var(--ink);
+      color: var(--bg);
+      border-color: var(--ink);
+    }
+
+    .btn-support {
+      background: var(--card);
+      color: var(--ink);
+      border: 1px solid var(--gold);
+      border-radius: 999px;
+      padding: 9px 15px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.15s ease;
+    }
+
+    .btn-support:hover {
+      background: var(--soft);
+    }
+
+    /* =====================================================================
+       BANNER PRINCIPAL COM BORDA DUPLA FILIGRANADA
+       ===================================================================== */
+    .hero-outer {
+      padding: 18px 18px 8px;
+    }
+
+    .hero {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 36px 24px;
+      background: var(--card);
+      border: 1px solid var(--gold);
+      border-radius: calc(var(--radius) + 6px);
+      box-shadow:
+        inset 0 0 0 6px var(--bg),
+        inset 0 0 0 7px var(--gold),
+        0 14px 32px rgba(62, 44, 35, 0.05);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before,
+    .hero::after {
+      content: "✦";
+      position: absolute;
+      color: var(--gold);
+      font-size: 0.85rem;
+      opacity: 0.85;
+    }
+
+    .hero::before {
+      top: 12px;
+      left: 14px;
+    }
+
+    .hero::after {
+      bottom: 12px;
+      right: 14px;
+    }
+
+    .hero-tag {
+      font-size: 0.76rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .hero h1 {
+      margin: 10px 0 12px;
+      font-size: clamp(2.05rem, 4.6vw, 2.9rem);
+      font-weight: 600;
+      line-height: 1.1;
+      color: var(--ink);
+    }
+
+    .hero p {
+      max-width: 560px;
+      margin: 0 auto 22px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* =====================================================================
+       CATÁLOGO, PASTAS E ETIQUETA "ESGOTADO"
+       ===================================================================== */
+    .catalog-wrap {
+      max-width: 1120px;
+      margin: 18px auto 54px;
+      padding: 0 18px;
+    }
+
+    .catalog-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .catalog-head h2 {
+      margin: 0;
+      font-size: 1.95rem;
+      font-weight: 600;
+    }
+
+    .folders {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px rgba(62, 44, 35, 0.06);
+    }
+
+    .photo-box {
+      position: relative;
+      background: var(--soft);
+      border-radius: calc(var(--radius) - 4px);
+      min-height: 184px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      text-align: center;
+      cursor: pointer;
+      overflow: hidden;
+      border: 1px dashed var(--gold-light);
+    }
+
+    .photo-box img {
+      max-width: 100%;
+      max-height: 175px;
+      border-radius: 10px;
+      object-fit: cover;
+      transition: opacity 0.2s ease, filter 0.2s ease;
+    }
+
+    .photo-box.is-soldout img,
+    .photo-box.is-soldout .placeholder-media {
+      opacity: 0.48;
+      filter: grayscale(40%);
+    }
+
+    .soldout-badge {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      z-index: 4;
+      background: var(--soldout-bg);
+      color: var(--bg);
+      border: 1px solid var(--gold-light);
+      border-radius: 999px;
+      padding: 4px 11px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      box-shadow: 0 4px 12px rgba(36, 24, 18, 0.18);
+    }
+
+    .folder-pill {
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .views {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .price {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    footer {
+      text-align: center;
+      padding: 26px 16px 38px;
+      color: var(--muted);
+      font-size: 0.84rem;
+      border-top: 1px solid var(--border);
+      background: var(--card);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* =====================================================================
+       MODAIS, SACOLA UNIFICADA, RECIBO E PAINEL ADMINISTRATIVO
+       ===================================================================== */
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(36, 24, 18, 0.48);
+      display: none;
+      z-index: 60;
+    }
+
+    .backdrop.open {
+      display: flex;
+    }
+
+    .backdrop.center {
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+
+    .backdrop.right {
+      justify-content: flex-end;
+    }
+
+    .drawer-panel {
+      width: 100%;
+      max-width: 445px;
+      height: 100%;
+      background: var(--bg);
+      padding: 18px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: -10px 0 30px rgba(36, 24, 18, 0.14);
+    }
+
+    .modal-panel {
+      width: 100%;
+      max-width: 640px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 18px;
+      border: 1px solid var(--border);
+      box-shadow: 0 18px 42px rgba(36, 24, 18, 0.18);
+    }
+
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .bag-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .order-badge {
+      background: var(--soft);
+      border: 1px solid var(--gold);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.84rem;
+    }
+
+    .order-code {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: 0.04em;
+    }
+
+    .pix-box {
+      background: var(--soft);
+      border: 1px solid var(--gold);
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 0.84rem;
+      margin-top: 8px;
+    }
+
+    .receipt-card {
+      background: var(--card);
+      border: 1px solid var(--gold);
+      border-radius: 14px;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: inset 0 0 0 4px var(--bg), inset 0 0 0 5px var(--gold-light);
+    }
+
+    .status-pill {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+
+    .status-pending {
+      background: var(--soft);
+      color: var(--ink);
+      border: 1px solid var(--gold);
+    }
+
+    .status-paid {
+      background: #E4F1EA;
+      color: var(--pine);
+      border: 1px solid var(--pine);
+    }
+
+    .status-soldout-pill {
+      background: var(--soldout-bg);
+      color: var(--bg);
+      border: 1px solid var(--gold-light);
+    }
+
+    label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    input[type="number"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 9px 11px;
+      margin-top: 4px;
+      border: 1px solid var(--gold-light);
+      border-radius: 10px;
+      background: #fff;
+      color: var(--ink);
+      font-size: 0.88rem;
+    }
+
+    input[type="color"] {
+      width: 100%;
+      height: 38px;
+      padding: 2px 4px;
+      margin-top: 4px;
+      border: 1px solid var(--gold-light);
+      border-radius: 10px;
+      background: #fff;
+      cursor: pointer;
+    }
+
+    input[type="file"] {
+      margin-top: 4px;
+      font-size: 0.8rem;
+      width: 100%;
+    }
+
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+      padding: 8px 10px;
+      background: var(--card);
+      border: 1px solid var(--gold-light);
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .check-row input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--ink);
+      margin: 0;
+      cursor: pointer;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin: 10px 0 14px;
+    }
+
+    .box-sec {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+
+    .color-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .feedback-banner {
+      display: none;
+      background: var(--ink);
+      color: var(--bg);
+      border: 1px solid var(--gold);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 0.82rem;
+      margin-top: 8px;
+    }
+
+    .feedback-banner.show {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <!-- Cabeçalho Fixo -->
+  <header>
+    <button type="button" class="brand-btn" onclick="handleLogoTap()" title="Casa Lumea">
+      <span class="brand-name" id="hdrBrand">Casa Lumea</span>
+      <span class="brand-sub" id="hdrSub">Velas Aromáticas Artesanais</span>
+    </button>
+    <button type="button" class="btn" onclick="openBag()">
+      Sacola (<span id="bagCount">0</span>)
+    </button>
+  </header>
+
+  <!-- Banner Principal com Borda Dupla Filigranada -->
+  <div class="hero-outer">
+    <section class="hero">
+      <div class="hero-tag" id="heroTag">LAVANDA • 100ML</div>
+      <h1 id="heroTitle">Acalme o espaço com lavanda artesanal</h1>
+      <p id="heroDesc">
+        Velas de 100ml em aroma de lavanda, pensadas para trazer aconchego em copo patê e latas natalinas.
+      </p>
+      <button
+        type="button"
+        class="btn"
+        id="heroBtn"
+        onclick="document.getElementById('catalogo').scrollIntoView({ behavior: 'smooth' })"
+      >
+        Ver velas
+      </button>
+    </section>
+  </div>
+
+  <!-- Catálogo por Pastas / Coleções -->
+  <main class="catalog-wrap" id="catalogo">
+    <div class="catalog-head">
+      <div>
+        <h2 id="catTitle">Nossas Velas</h2>
+        <div style="font-size: 0.84rem; color: var(--muted);" id="catSub">
+          Escolha por coleção e adicione à sacola.
+        </div>
+      </div>
+    </div>
+
+    <div class="folders" id="foldersBar" aria-label="Pastas e coleções"></div>
+    <div class="grid" id="grid"></div>
+  </main>
+
+  <!-- Rodapé com Botão de WhatsApp Apenas para Dúvidas -->
+  <footer>
+    <div id="footText">Casa Lumea • Feito à mão com aroma de lavanda</div>
+    <button type="button" class="btn-support" id="footerSupportBtn" onclick="openSupportWhatsApp()">
+      Falar no WhatsApp (Dúvidas)
+    </button>
+  </footer>
+
+  <!-- Modal de Detalhes do Produto -->
+  <div class="backdrop center" id="detailModal" onclick="if (event.target === this) closeEl('detailModal')">
+    <div class="modal-panel" id="detailContent"></div>
+  </div>
+
+  <!-- Gaveta Unificada da Sacola, Pagamento Direto e Recibo -->
+  <div class="backdrop right" id="bagDrawer" onclick="if (event.target === this) closeEl('bagDrawer')">
+    <aside class="drawer-panel" aria-label="Sacola e Finalização">
+      <div class="row">
+        <strong style="font-size: 1.08rem;">Sua Sacola</strong>
+        <button type="button" class="btn-soft" onclick="closeEl('bagDrawer')">Fechar</button>
+      </div>
+
+      <div class="order-badge">
+        <div style="font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted);">
+          Número sequencial do pedido
+        </div>
+        <div class="row" style="margin-top: 2px;">
+          <span class="order-code" id="currentOrderCode">#CL-101</span>
+          <button
+            type="button"
+            class="btn-soft"
+            style="padding: 5px 10px; font-size: 0.74rem;"
+            onclick="newOrderNumber()"
+          >
+            Gerar novo nº
+          </button>
+        </div>
+      </div>
+
+      <div id="bagCheckoutForm">
+        <div id="bagItems"></div>
+
+        <label for="custName">Nome do cliente *</label>
+        <input type="text" id="custName" placeholder="Ex.: Marina Silva" />
+
+        <label for="custEmail">E-mail do cliente (para confirmação da compra) *</label>
+        <input type="email" id="custEmail" placeholder="Ex.: marina@email.com" />
+
+        <label for="custDelivery">Retirada ou entrega</label>
+        <select id="custDelivery">
+          <option value="Retirada a combinar">Retirada a combinar</option>
+          <option value="Entrega local">Entrega local</option>
+        </select>
+
+        <label for="custPay">Forma de pagamento</label>
+        <select id="custPay" onchange="renderPayBox()">
+          <option value="Pix">Pix</option>
+          <option value="Cartão">Cartão</option>
+          <option value="Dinheiro">Dinheiro</option>
+        </select>
+
+        <div class="pix-box" id="pixBox">
+          <div><strong>Favorecido:</strong> <span id="pixFav">Casa Lumea</span></div>
+          <div style="margin-top: 4px;">
+            <strong>Chave Pix:</strong> <span id="pixKeyText" style="word-break: break-all;"></span>
+          </div>
+          <button
+            type="button"
+            class="btn"
+            style="margin-top: 8px; padding: 7px 13px; font-size: 0.78rem;"
+            onclick="copyPix()"
+          >
+            Copiar chave Pix
+          </button>
+        </div>
+
+        <div
+          class="row"
+          style="font-size: 1.08rem; font-weight: 700; padding-top: 8px; margin-top: 8px; border-top: 1px solid var(--border);"
+        >
+          <span>Total</span>
+          <span id="bagTotal">R$ 0,00</span>
+        </div>
+
+        <button
+          type="button"
+          class="btn"
+          style="width: 100%; margin-top: 10px; padding: 13px;"
+          onclick="finalizeOrder()"
+        >
+          Finalizar pedido no site
+        </button>
+      </div>
+
+      <div id="orderConfirmationBox" style="display: none;"></div>
+
+      <div class="feedback-banner" id="bagFeedback"></div>
+
+      <button
+        type="button"
+        class="btn-support"
+        id="bagSupportBtn"
+        style="width: 100%; margin-top: 4px;"
+        onclick="openSupportWhatsApp()"
+      >
+        Tirar dúvidas no WhatsApp
+      </button>
+    </aside>
+  </div>
+
+  <!-- Modal do Painel Administrativo Oculto (5 Toques no Logo + Senha) -->
+  <div class="backdrop center" id="adminModal" onclick="if (event.target === this) closeEl('adminModal')">
+    <div class="modal-panel" id="adminContent"></div>
+  </div>
+
+  <script>
+    /* =====================================================================
+       ESTADO INICIAL E PERSISTÊNCIA EM LOCALSTORAGE
+       ===================================================================== */
+    const STORAGE_KEY = "casa_lumea_store_v5";
+
+    const DEFAULT_DATA = {
+      pass: "lumea2026",
+      nextOrderNum: 101,
+      lastOrderCode: "#CL-101",
+      pageTitle: "Casa Lumea — Velas Aromáticas Artesanais",
+      brandName: "Casa Lumea",
+      brandSub: "Velas Aromáticas Artesanais",
+      heroTag: "LAVANDA • 100ML",
+      heroTitle: "Acalme o espaço com lavanda artesanal",
+      heroDesc: "Velas de 100ml em aroma de lavanda, pensadas para trazer aconchego em copo patê e latas natalinas.",
+      heroBtn: "Ver velas",
+      catTitle: "Nossas Velas",
+      catSub: "Escolha por coleção e adicione à sacola.",
+      footerText: "Casa Lumea • Feito à mão com aroma de lavanda",
+      receiptTitle: "Pedido confirmado no site",
+      receiptMessage: "Assim que o pagamento for confirmado, enviaremos o comprovante automaticamente para o seu e-mail.",
+      supportBtnLabel: "Falar no WhatsApp (Dúvidas)",
+      supportWaMessage: "Olá, Casa Lumea! Gostaria de tirar uma dúvida sobre as velas.",
+      whatsapp: "5519999999999",
+      pixFav: "Casa Lumea",
+      pixKey: "chave-pix-casa-lumea",
+      emailConfig: {
+        provider: "emailjs",
+        endpointUrl: "",
+        emailjsServiceId: "",
+        emailjsTemplateId: "",
+        emailjsPublicKey: ""
+      },
+      theme: {
+        bg: "#FAF7F2",
+        card: "#FFFDF9",
+        ink: "#3E2C23",
+        gold: "#B88B3A"
+      },
+      folders: ["Pote Patê", "Edições Especiais • Natal"],
+      products: [
+        {
+          id: "p1",
+          folder: "Pote Patê",
+          name: "Copo Patê — Lavanda",
+          price: 38,
+          desc: "100ml • Aroma de lavanda em copo patê.",
+          soldOut: false,
+          views: [
+            { label: "Lateral + Tampa", src: "" },
+            { label: "Vista Superior", src: "" }
+          ]
+        },
+        {
+          id: "p2",
+          folder: "Edições Especiais • Natal",
+          name: "Lata Natalina 01 — Lavanda",
+          price: 42,
+          desc: "100ml • Edição de Natal • Aroma de lavanda.",
+          soldOut: false,
+          views: [
+            { label: "Lateral + Tampa", src: "" },
+            { label: "Tampa / Cera", src: "" }
+          ]
+        },
+        {
+          id: "p3",
+          folder: "Edições Especiais • Natal",
+          name: "Lata Natalina 02 — Lavanda",
+          price: 42,
+          desc: "100ml • Edição de Natal • Aroma de lavanda.",
+          soldOut: false,
+          views: [
+            { label: "Lateral + Tampa", src: "" },
+            { label: "Tampa / Cera", src: "" }
+          ]
+        },
+        {
+          id: "p4",
+          folder: "Edições Especiais • Natal",
+          name: "Lata Natalina 03 — Lavanda",
+          price: 42,
+          desc: "100ml • Edição de Natal • Aroma de lavanda.",
+          soldOut: false,
+          views: [
+            { label: "Lateral + Tampa", src: "" },
+            { label: "Tampa / Cera", src: "" }
+          ]
+        },
+        {
+          id: "p5",
+          folder: "Edições Especiais • Natal",
+          name: "Lata Natalina 04 — Lavanda",
+          price: 42,
+          desc: "100ml • Edição de Natal • Aroma de lavanda.",
+          soldOut: false,
+          views: [
+            { label: "Lateral + Tampa", src: "" },
+            { label: "Tampa / Cera", src: "" }
+          ]
+        }
+      ],
+      orders: []
+    };
+
+    function cloneDefault() {
+      return JSON.parse(JSON.stringify(DEFAULT_DATA));
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return cloneDefault();
+        const parsed = JSON.parse(raw);
+        const base = cloneDefault();
+        const mergedProducts = Array.isArray(parsed.products)
+          ? parsed.products.map((p) => ({ ...p, soldOut: Boolean(p.soldOut) }))
+          : base.products;
+        return {
+          ...base,
+          ...parsed,
+          emailConfig: { ...base.emailConfig, ...(parsed.emailConfig || {}) },
+          theme: { ...base.theme, ...(parsed.theme || {}) },
+          folders: Array.isArray(parsed.folders) && parsed.folders.length ? parsed.folders : base.folders,
+          products: mergedProducts,
+          orders: Array.isArray(parsed.orders) ? parsed.orders : []
+        };
+      } catch (e) {
+        return cloneDefault();
+      }
+    }
+
+    let state = loadState();
+    let activeFolder = "Todas";
+    let bag = {};
+    let viewState = {};
+    let detailQty = 1;
+    let adminTab = "identidade";
+    let lastCreatedOrderId = null;
+    let logoTaps = 0;
+    let logoTimer = null;
+    let feedbackTimer = null;
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        showBanner("Aviso: limite de armazenamento local atingido. Prefira links URL para muitas fotos.");
+      }
+    }
+
+    function formatBRL(val) {
+      return "R$ " + Number(val || 0).toFixed(2).replace(".", ",");
+    }
+
+    function formatOrderCode(n) {
+      return "#CL-" + n;
+    }
+
+    function showBanner(msg) {
+      const el = document.getElementById("bagFeedback");
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(feedbackTimer);
+      feedbackTimer = setTimeout(() => {
+        el.classList.remove("show");
+      }, 3800);
+    }
+
+    function newOrderNumber() {
+      state.nextOrderNum = (Number(state.nextOrderNum) || 101) + 1;
+      state.lastOrderCode = formatOrderCode(state.nextOrderNum);
+      saveState();
+      document.getElementById("currentOrderCode").textContent = state.lastOrderCode;
+    }
+
+    /* =====================================================================
+       APLICAÇÃO DE CORES E TEXTOS NA VITRINE
+       ===================================================================== */
+    function applyTheme() {
+      const t = state.theme || DEFAULT_DATA.theme;
+      const root = document.documentElement.style;
+      root.setProperty("--bg", t.bg || "#FAF7F2");
+      root.setProperty("--card", t.card || "#FFFDF9");
+      root.setProperty("--ink", t.ink || "#3E2C23");
+      root.setProperty("--gold", t.gold || "#B88B3A");
+    }
+
+    function applyTexts() {
+      document.title = state.pageTitle || state.brandName || "Casa Lumea";
+      document.getElementById("hdrBrand").textContent = state.brandName;
+      document.getElementById("hdrSub").textContent = state.brandSub;
+      document.getElementById("heroTag").textContent = state.heroTag;
+      document.getElementById("heroTitle").textContent = state.heroTitle;
+      document.getElementById("heroDesc").textContent = state.heroDesc;
+      document.getElementById("heroBtn").textContent = state.heroBtn;
+      document.getElementById("catTitle").textContent = state.catTitle;
+      document.getElementById("catSub").textContent = state.catSub;
+      document.getElementById("footText").textContent = state.footerText;
+      document.getElementById("footerSupportBtn").textContent = state.supportBtnLabel || "Falar no WhatsApp (Dúvidas)";
+      document.getElementById("pixFav").textContent = state.pixFav || "Casa Lumea";
+      document.getElementById("pixKeyText").textContent = state.pixKey || "Não informada";
+      document.getElementById("currentOrderCode").textContent = state.lastOrderCode || formatOrderCode(state.nextOrderNum || 101);
+    }
+
+    /* =====================================================================
+       PASTAS, VITRINE COM ETIQUETA "ESGOTADO" E MODAL DE DETALHES
+       ===================================================================== */
+    function renderFolders() {
+      const list = ["Todas", ...state.folders];
+      if (!list.includes(activeFolder)) activeFolder = "Todas";
+      document.getElementById("foldersBar").innerHTML = list.map((f) => {
+        const count = f === "Todas"
+          ? state.products.length
+          : state.products.filter((p) => p.folder === f).length;
+        const cls = activeFolder === f ? "btn-soft active" : "btn-soft";
+        return `<button type="button" class="${cls}" onclick="selectFolder('${escapeAttr(f)}')">${escapeHtml(f)} (${count})</button>`;
+      }).join("");
+    }
+
+    function selectFolder(f) {
+      activeFolder = f;
+      renderFolders();
+      renderGrid();
+    }
+
+    function renderGrid() {
+      const visible = activeFolder === "Todas"
+        ? state.products
+        : state.products.filter((p) => p.folder === activeFolder);
+
+      if (!visible.length) {
+        document.getElementById("grid").innerHTML = `<p style="color: var(--muted);">Nenhuma vela nesta coleção no momento.</p>`;
+        return;
+      }
+
+      document.getElementById("grid").innerHTML = visible.map((p) => {
+        const isSoldOut = Boolean(p.soldOut);
+        const vIdx = viewState[p.id] || 0;
+        const curView = (p.views && p.views[vIdx]) || (p.views && p.views[0]) || { label: "Foto", src: "" };
+        const soldOutBadge = isSoldOut ? `<span class="soldout-badge">Esgotado</span>` : "";
+
+        const mediaHtml = curView.src
+          ? `<img src="${escapeAttr(curView.src)}" alt="${escapeAttr(p.name)}" onerror="this.style.display='none'" />`
+          : `<div class="placeholder-media"><div style="font-weight: 600;">${escapeHtml(curView.label)}</div><div style="font-size: 0.78rem; color: var(--muted); margin-top: 4px;">${escapeHtml(p.name)}</div></div>`;
+
+        const viewsHtml = (p.views || []).map((v, idx) => {
+          const act = idx === vIdx ? "btn-soft active" : "btn-soft";
+          return `<button type="button" class="${act}" style="padding: 4px 9px; font-size: 0.74rem;" onclick="setView('${escapeAttr(p.id)}', ${idx})">${escapeHtml(v.label)}</button>`;
+        }).join("");
+
+        const actionBtn = isSoldOut
+          ? `<button type="button" class="btn btn-soldout" disabled>Esgotado</button>`
+          : `<button type="button" class="btn" onclick="addToBag('${escapeAttr(p.id)}', 1)">Adicionar</button>`;
+
+        return `
+          <article class="card">
+            <div class="photo-box ${isSoldOut ? "is-soldout" : ""}" onclick="openDetail('${escapeAttr(p.id)}')">
+              ${soldOutBadge}
+              ${mediaHtml}
+            </div>
+            <div class="folder-pill">${escapeHtml(p.folder || "Coleção")}</div>
+            <div class="views">${viewsHtml}</div>
+            <strong style="font-size: 1.04rem; cursor: pointer;" onclick="openDetail('${escapeAttr(p.id)}')">${escapeHtml(p.name)}</strong>
+            <div style="font-size: 0.84rem; color: var(--muted); flex: 1;">${escapeHtml(p.desc)}</div>
+            <div class="row" style="margin-top: 4px;">
+              <span class="price">${formatBRL(p.price)}</span>
+              <div class="row">
+                <button type="button" class="btn-soft" onclick="openDetail('${escapeAttr(p.id)}')">Detalhes</button>
+                ${actionBtn}
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function setView(id, idx) {
+      viewState[id] = idx;
+      renderGrid();
+    }
+
+    function openDetail(id) {
+      const p = state.products.find((x) => x.id === id);
+      if (!p) return;
+      detailQty = 1;
+      renderDetailModal(p);
+      document.getElementById("detailModal").classList.add("open");
+    }
+
+    function renderDetailModal(p) {
+      const isSoldOut = Boolean(p.soldOut);
+      const vIdx = viewState[p.id] || 0;
+      const curView = (p.views && p.views[vIdx]) || { label: "Foto", src: "" };
+      const soldOutBadge = isSoldOut ? `<span class="soldout-badge">Esgotado</span>` : "";
+
+      const mediaHtml = curView.src
+        ? `<img src="${escapeAttr(curView.src)}" alt="${escapeAttr(p.name)}" onerror="this.style.display='none'" />`
+        : `<div class="placeholder-media"><div style="font-weight: 600;">${escapeHtml(curView.label)}</div><div style="font-size: 0.82rem; color: var(--muted);">${escapeHtml(p.name)}</div></div>`;
+
+      const viewsTabs = (p.views || []).map((v, idx) => {
+        const act = idx === vIdx ? "btn-soft active" : "btn-soft";
+        return `<button type="button" class="${act}" style="padding: 5px 10px; font-size: 0.76rem;" onclick="switchDetailView('${escapeAttr(p.id)}', ${idx})">${escapeHtml(v.label)}</button>`;
+      }).join("");
+
+      const purchaseControls = isSoldOut
+        ? `<button type="button" class="btn btn-soldout" disabled>Esgotado no momento</button>`
+        : `<div class="row">
+            <button type="button" class="btn-soft" style="padding: 6px 12px;" onclick="changeDetailQty(-1, '${escapeAttr(p.id)}')">-</button>
+            <strong style="min-width: 22px; text-align: center;">${detailQty}</strong>
+            <button type="button" class="btn-soft" style="padding: 6px 12px;" onclick="changeDetailQty(1, '${escapeAttr(p.id)}')">+</button>
+            <button type="button" class="btn" onclick="addToBag('${escapeAttr(p.id)}', detailQty); closeEl('detailModal'); openBag();">
+              Adicionar (${formatBRL(Number(p.price || 0) * detailQty)})
+            </button>
+          </div>`;
+
+      document.getElementById("detailContent").innerHTML = `
+        <div class="row" style="margin-bottom: 10px;">
+          <span class="folder-pill">${escapeHtml(p.folder || "Coleção")}</span>
+          <button type="button" class="btn-soft" onclick="closeEl('detailModal')">Fechar</button>
+        </div>
+        <div class="photo-box ${isSoldOut ? "is-soldout" : ""}" style="cursor: default; min-height: 215px;">
+          ${soldOutBadge}
+          ${mediaHtml}
+        </div>
+        <div class="views" style="margin-top: 10px;">${viewsTabs}</div>
+        <h3 class="serif" style="margin: 10px 0 4px; font-size: 1.7rem;">${escapeHtml(p.name)}</h3>
+        <p style="margin: 0 0 14px; color: var(--muted); font-size: 0.9rem;">${escapeHtml(p.desc)}</p>
+        <div class="row" style="padding-top: 10px; border-top: 1px solid var(--border);">
+          <div>
+            <div style="font-size: 0.74rem; color: var(--muted);">Valor unitário</div>
+            <span class="price" style="font-size: 1.25rem;">${formatBRL(p.price)}</span>
+          </div>
+          ${purchaseControls}
+        </div>
+      `;
+    }
+
+    function switchDetailView(id, idx) {
+      viewState[id] = idx;
+      renderGrid();
+      const p = state.products.find((x) => x.id === id);
+      if (p) renderDetailModal(p);
+    }
+
+    function changeDetailQty(delta, id) {
+      detailQty = Math.max(1, detailQty + delta);
+      const p = state.products.find((x) => x.id === id);
+      if (p) renderDetailModal(p);
+    }
+
+    /* =====================================================================
+       SACOLA, FINALIZAÇÃO DIRETA NO SITE E RECIBO COM E-MAIL
+       ===================================================================== */
+    function addToBag(id, qty) {
+      const p = state.products.find((x) => x.id === id);
+      if (!p || p.soldOut) {
+        showBanner("Esta vela está esgotada no momento.");
+        return;
+      }
+      lastCreatedOrderId = null;
+      bag[id] = (bag[id] || 0) + qty;
+      renderBag();
+      showBanner("Vela adicionada à sacola.");
+    }
+
+    function changeBagQty(id, delta) {
+      const next = (bag[id] || 0) + delta;
+      if (next <= 0) delete bag[id];
+      else bag[id] = next;
+      renderBag();
+    }
+
+    function renderBag() {
+      const entries = Object.entries(bag).filter(([id]) => {
+        const prod = state.products.find((p) => p.id === id);
+        return prod && !prod.soldOut;
+      });
+      const totalQty = entries.reduce((acc, [, q]) => acc + q, 0);
+      document.getElementById("bagCount").textContent = totalQty;
+
+      const formEl = document.getElementById("bagCheckoutForm");
+      const confEl = document.getElementById("orderConfirmationBox");
+
+      if (lastCreatedOrderId) {
+        const ord = state.orders.find((o) => o.id === lastCreatedOrderId);
+        if (ord) {
+          formEl.style.display = "none";
+          confEl.style.display = "block";
+          renderOrderConfirmation(ord);
+          return;
+        }
+      }
+
+      formEl.style.display = "block";
+      confEl.style.display = "none";
+
+      if (!entries.length) {
+        document.getElementById("bagItems").innerHTML = `<p style="color: var(--muted); font-size: 0.88rem;">Sua sacola está vazia.</p>`;
+        document.getElementById("bagTotal").textContent = formatBRL(0);
+        return;
+      }
+
+      let sum = 0;
+      document.getElementById("bagItems").innerHTML = entries.map(([id, q]) => {
+        const p = state.products.find((x) => x.id === id);
+        const sub = Number(p.price || 0) * q;
+        sum += sub;
+        return `
+          <div class="bag-item">
+            <div>
+              <div style="font-weight: 600; font-size: 0.9rem;">${escapeHtml(p.name)}</div>
+              <div style="font-size: 0.76rem; color: var(--muted);">${escapeHtml(p.folder || "")} • ${formatBRL(sub)}</div>
+            </div>
+            <div class="row">
+              <button type="button" class="btn-soft" style="padding: 4px 10px;" onclick="changeBagQty('${escapeAttr(id)}', -1)">-</button>
+              <strong style="min-width: 18px; text-align: center;">${q}</strong>
+              <button type="button" class="btn-soft" style="padding: 4px 10px;" onclick="changeBagQty('${escapeAttr(id)}', 1)">+</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+      document.getElementById("bagTotal").textContent = formatBRL(sum);
+    }
+
+    function renderPayBox() {
+      const pay = document.getElementById("custPay").value;
+      document.getElementById("pixBox").style.display = pay === "Pix" ? "block" : "none";
+    }
+
+    function copyTextSafe(text, successMsg) {
+      if (!text) return;
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+        navigator.clipboard.writeText(text).catch(() => fallbackCopyText(text));
+      } else {
+        fallbackCopyText(text);
+      }
+      showBanner(successMsg);
+    }
+
+    function fallbackCopyText(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+      } catch (e) {
+        // Ignorado
+      }
+      document.body.removeChild(ta);
+    }
+
+    function copyPix() {
+      const key = state.pixKey || "";
+      if (!key) {
+        showBanner("Nenhuma chave Pix cadastrada.");
+        return;
+      }
+      copyTextSafe(key, "Chave Pix copiada!");
+    }
+
+    function openBag() {
+      applyTexts();
+      renderBag();
+      renderPayBox();
+      document.getElementById("bagDrawer").classList.add("open");
+    }
+
+    function closeEl(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+
+    function finalizeOrder() {
+      const entries = Object.entries(bag).filter(([id]) => {
+        const prod = state.products.find((p) => p.id === id);
+        return prod && !prod.soldOut;
+      });
+      if (!entries.length) {
+        showBanner("Adicione pelo menos uma vela disponível à sacola.");
+        return;
+      }
+
+      const name = document.getElementById("custName").value.trim();
+      const email = document.getElementById("custEmail").value.trim();
+      const delivery = document.getElementById("custDelivery").value;
+      const payment = document.getElementById("custPay").value;
+
+      if (!name) {
+        showBanner("Informe o nome do cliente para finalizar o pedido.");
+        return;
+      }
+      if (!email || !email.includes("@")) {
+        showBanner("Informe um e-mail válido para receber a confirmação.");
+        return;
+      }
+
+      const orderCode = state.lastOrderCode || formatOrderCode(state.nextOrderNum || 101);
+      let total = 0;
+      const items = entries.map(([id, qty]) => {
+        const p = state.products.find((x) => x.id === id);
+        const subtotal = Number(p.price || 0) * qty;
+        total += subtotal;
+        return {
+          name: p.name,
+          folder: p.folder || "Coleção",
+          qty,
+          price: Number(p.price || 0),
+          subtotal
+        };
+      });
+
+      const orderObj = {
+        id: "ord_" + Date.now(),
+        code: orderCode,
+        createdAt: new Date().toLocaleString("pt-BR"),
+        customerName: name,
+        customerEmail: email,
+        delivery,
+        payment,
+        pixFav: state.pixFav || "Casa Lumea",
+        pixKey: state.pixKey || "",
+        items,
+        total,
+        paymentStatus: "Aguardando pagamento",
+        emailSent: false,
+        emailStatusNote: state.receiptMessage || "A confirmação será enviada para o e-mail cadastrado assim que o pagamento for confirmado."
+      };
+
+      state.orders.unshift(orderObj);
+      state.nextOrderNum = (Number(state.nextOrderNum) || 101) + 1;
+      state.lastOrderCode = formatOrderCode(state.nextOrderNum);
+      bag = {};
+      lastCreatedOrderId = orderObj.id;
+      saveState();
+
+      document.getElementById("currentOrderCode").textContent = state.lastOrderCode;
+      document.getElementById("bagCount").textContent = "0";
+      renderBag();
+      showBanner(`Pedido ${orderCode} finalizado no site!`);
+    }
+
+    function startNewOrderFromBag() {
+      lastCreatedOrderId = null;
+      renderBag();
+      renderPayBox();
+    }
+
+    function copyOrderReceipt(orderId) {
+      const ord = state.orders.find((o) => o.id === orderId);
+      if (!ord) return;
+      const text = [
+        `${state.brandName || "Casa Lumea"} — Pedido ${ord.code}`,
+        `Cliente: ${ord.customerName} (${ord.customerEmail})`,
+        `Itens: ${ord.items.map((i) => `${i.qty}x ${i.name} (${formatBRL(i.subtotal)})`).join(", ")}`,
+        `Total: ${formatBRL(ord.total)}`,
+        `Entrega/Retirada: ${ord.delivery}`,
+        `Pagamento: ${ord.payment} (${ord.paymentStatus})`
+      ].join("\n");
+      copyTextSafe(text, `Resumo do pedido ${ord.code} copiado!`);
+    }
+
+    function renderOrderConfirmation(ord) {
+      const confEl = document.getElementById("orderConfirmationBox");
+      const isPaid = ord.paymentStatus === "Pagamento confirmado";
+      const itemsSummary = ord.items.map((it) => `• ${it.qty}x ${escapeHtml(it.name)} — ${formatBRL(it.subtotal)}`).join("<br>");
+      const pixBlock = ord.payment === "Pix"
+        ? `<div class="pix-box">
+            <div><strong>Pagamento via Pix:</strong> ${escapeHtml(ord.pixFav)}</div>
+            <div style="margin-top: 4px;"><strong>Chave Pix:</strong> <span style="word-break: break-all;">${escapeHtml(ord.pixKey)}</span></div>
+            <button type="button" class="btn" style="margin-top: 8px; padding: 6px 12px; font-size: 0.76rem;" onclick="copyPix()">Copiar chave Pix</button>
+          </div>`
+        : `<div style="font-size: 0.82rem; color: var(--muted);"><strong>Forma de pagamento:</strong> ${escapeHtml(ord.payment)}</div>`;
+
+      confEl.innerHTML = `
+        <div class="receipt-card">
+          <div class="row">
+            <div>
+              <div style="font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--gold); font-weight: 700;">
+                ${escapeHtml(state.receiptTitle || "Pedido confirmado no site")}
+              </div>
+              <div class="order-code">${escapeHtml(ord.code)}</div>
+            </div>
+            <span class="status-pill ${isPaid ? "status-paid" : "status-pending"}">${escapeHtml(ord.paymentStatus)}</span>
+          </div>
+
+          <div style="font-size: 0.84rem;">
+            <div><strong>Cliente:</strong> ${escapeHtml(ord.customerName)}</div>
+            <div><strong>E-mail:</strong> ${escapeHtml(ord.customerEmail)}</div>
+            <div><strong>Retirada/Entrega:</strong> ${escapeHtml(ord.delivery)}</div>
+          </div>
+
+          <div style="font-size: 0.84rem; padding-top: 8px; border-top: 1px solid var(--border);">
+            ${itemsSummary}
+          </div>
+
+          <div class="row" style="font-weight: 700; font-size: 1rem; padding-top: 6px; border-top: 1px solid var(--border);">
+            <span>Total</span>
+            <span>${formatBRL(ord.total)}</span>
+          </div>
+
+          ${pixBlock}
+
+          <div style="font-size: 0.78rem; color: var(--muted); background: var(--bg); padding: 8px 10px; border-radius: 10px;">
+            <strong>E-mail de confirmação:</strong> ${escapeHtml(ord.emailStatusNote || "")}
+          </div>
+
+          <button type="button" class="btn-soft" style="width: 100%;" onclick="copyOrderReceipt('${escapeAttr(ord.id)}')">
+            Copiar resumo do pedido
+          </button>
+
+          <button type="button" class="btn" style="width: 100%;" onclick="startNewOrderFromBag()">
+            Fazer novo pedido
+          </button>
+        </div>
+      `;
+    }
+
+    /* =====================================================================
+       DISPARO AUTOMÁTICO DE E-MAIL (EMAILJS / WEBHOOK / FALLBACK MAILTO)
+       ===================================================================== */
+    async function dispatchConfirmationEmail(ord) {
+      const cfg = state.emailConfig || DEFAULT_DATA.emailConfig;
+      const itemsText = ord.items.map((i) => `${i.qty}x ${i.name} (${formatBRL(i.subtotal)})`).join(", ");
+
+      if (cfg.provider === "emailjs" && cfg.emailjsServiceId && cfg.emailjsTemplateId && cfg.emailjsPublicKey) {
+        try {
+          const resp = await fetch("https://api.emailjs.com/api/v1.0/email/send", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              service_id: cfg.emailjsServiceId,
+              template_id: cfg.emailjsTemplateId,
+              user_id: cfg.emailjsPublicKey,
+              template_params: {
+                to_email: ord.customerEmail,
+                customer_name: ord.customerName,
+                order_code: ord.code,
+                items_summary: itemsText,
+                total: formatBRL(ord.total),
+                delivery: ord.delivery,
+                payment_method: ord.payment
+              }
+            })
+          });
+          if (resp.ok) {
+            ord.emailSent = true;
+            ord.emailStatusNote = `Confirmação enviada automaticamente para ${ord.customerEmail} via EmailJS.`;
+            return { ok: true, note: ord.emailStatusNote };
+          }
+          ord.emailStatusNote = `Erro ${resp.status} ao enviar via EmailJS. Verifique Service ID, Template ID e Public Key.`;
+          return { ok: false, note: ord.emailStatusNote };
+        } catch (err) {
+          ord.emailStatusNote = `Falha de conexão com o EmailJS. Pagamento confirmado no painel.`;
+          return { ok: false, note: ord.emailStatusNote };
+        }
+      }
+
+      if (cfg.provider === "webhook" && cfg.endpointUrl) {
+        try {
+          const resp = await fetch(cfg.endpointUrl, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              brand: state.brandName || "Casa Lumea",
+              order_code: ord.code,
+              customer_name: ord.customerName,
+              to_email: ord.customerEmail,
+              items_summary: itemsText,
+              total: formatBRL(ord.total),
+              delivery: ord.delivery,
+              payment_method: ord.payment,
+              payment_status: ord.paymentStatus
+            })
+          });
+          if (resp.ok) {
+            ord.emailSent = true;
+            ord.emailStatusNote = `Confirmação disparada para ${ord.customerEmail} via Webhook.`;
+            return { ok: true, note: ord.emailStatusNote };
+          }
+          ord.emailStatusNote = `Webhook retornou erro ${resp.status}. Verifique a URL configurada.`;
+          return { ok: false, note: ord.emailStatusNote };
+        } catch (err) {
+          ord.emailStatusNote = `Não foi possível conectar ao Webhook agora. Pagamento confirmado no painel.`;
+          return { ok: false, note: ord.emailStatusNote };
+        }
+      }
+
+      ord.emailStatusNote = `Pagamento confirmado! Preencha o EmailJS na aba "Pagamento & E-mail" para disparo automático ou use o botão "Abrir no app de e-mail".`;
+      return { ok: false, note: ord.emailStatusNote, needsFallback: true };
+    }
+
+    async function confirmPaymentAndSendEmail(orderId) {
+      const ord = state.orders.find((o) => o.id === orderId);
+      if (!ord) return;
+      ord.paymentStatus = "Pagamento confirmado";
+      const result = await dispatchConfirmationEmail(ord);
+      saveState();
+      renderAdminTabBody();
+      if (lastCreatedOrderId === orderId) renderBag();
+      showAdminBanner(result.note);
+    }
+
+    function openMailtoFallback(orderId) {
+      const ord = state.orders.find((o) => o.id === orderId);
+      if (!ord) return;
+      const subject = `Confirmação do Pedido ${ord.code} — ${state.brandName || "Casa Lumea"}`;
+      const body = [
+        `Olá, ${ord.customerName}!`,
+        ``,
+        `Recebemos a confirmação do seu pagamento referente ao pedido ${ord.code} na ${state.brandName || "Casa Lumea"}.`,
+        ``,
+        `Resumo do pedido:`,
+        ...ord.items.map((i) => `• ${i.qty}x ${i.name} — ${formatBRL(i.subtotal)}`),
+        ``,
+        `Total: ${formatBRL(ord.total)}`,
+        `Entrega / Retirada: ${ord.delivery}`,
+        ``,
+        `Com carinho,`,
+        `${state.brandName || "Casa Lumea"}`
+      ].join("\n");
+      window.open(`mailto:${encodeURIComponent(ord.customerEmail)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`, "_blank");
+    }
+
+    /* =====================================================================
+       WHATSAPP DEDICADO APENAS PARA DÚVIDAS COM O VENDEDOR
+       ===================================================================== */
+    function openSupportWhatsApp() {
+      const phone = String(state.whatsapp || "").replace(/\D/g, "");
+      const activeOrder = lastCreatedOrderId
+        ? state.orders.find((o) => o.id === lastCreatedOrderId)
+        : null;
+      const baseMsg = state.supportWaMessage || `Olá, ${state.brandName || "Casa Lumea"}! Gostaria de tirar uma dúvida.`;
+      const fullMsg = activeOrder ? `${baseMsg} (Pedido ${activeOrder.code})` : baseMsg;
+      window.open(`https://wa.me/${phone}?text=${encodeURIComponent(fullMsg)}`, "_blank", "noopener,noreferrer");
+    }
+
+    /* =====================================================================
+       PAINEL ADMINISTRATIVO OCULTO (5 TOQUES NO LOGOTIPO + SENHA)
+       ===================================================================== */
+    function handleLogoTap() {
+      logoTaps += 1;
+      clearTimeout(logoTimer);
+      logoTimer = setTimeout(() => {
+        logoTaps = 0;
+      }, 1800);
+      if (logoTaps >= 5) {
+        logoTaps = 0;
+        openAdminLogin();
+      }
+    }
+
+    function openAdminLogin() {
+      document.getElementById("adminContent").innerHTML = `
+        <div class="row">
+          <strong>Painel da Casa Lumea</strong>
+          <button type="button" class="btn-soft" onclick="closeEl('adminModal')">Fechar</button>
+        </div>
+        <label for="admPassInput">Senha de acesso</label>
+        <input type="password" id="admPassInput" placeholder="Digite a senha" onkeydown="if (event.key === 'Enter') checkAdminPass();" />
+        <div class="feedback-banner" id="admFeedback"></div>
+        <button type="button" class="btn" style="width: 100%; margin-top: 12px;" onclick="checkAdminPass()">
+          Entrar
+        </button>
+      `;
+      document.getElementById("adminModal").classList.add("open");
+    }
+
+    function showAdminBanner(msg) {
+      const el = document.getElementById("admFeedback");
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add("show");
+    }
+
+    function checkAdminPass() {
+      const typed = document.getElementById("admPassInput").value;
+      if (typed !== (state.pass || "lumea2026")) {
+        showAdminBanner("Senha incorreta.");
+        return;
+      }
+      renderAdminPanel();
+    }
+
+    function renderAdminPanel() {
+      document.getElementById("adminContent").innerHTML = `
+        <div class="row">
+          <strong>Editar Site — Casa Lumea</strong>
+          <button type="button" class="btn-soft" onclick="closeEl('adminModal')">Fechar</button>
+        </div>
+        <div class="tabs">
+          <button type="button" class="${adminTab === 'identidade' ? 'btn-soft active' : 'btn-soft'}" onclick="switchAdminTab('identidade')">Identidade &amp; Textos</button>
+          <button type="button" class="${adminTab === 'produtos' ? 'btn-soft active' : 'btn-soft'}" onclick="switchAdminTab('produtos')">Pastas &amp; Velas</button>
+          <button type="button" class="${adminTab === 'pagamento' ? 'btn-soft active' : 'btn-soft'}" onclick="switchAdminTab('pagamento')">Pagamento &amp; E-mail</button>
+          <button type="button" class="${adminTab === 'pedidos' ? 'btn-soft active' : 'btn-soft'}" onclick="switchAdminTab('pedidos')">Pedidos (${state.orders.length})</button>
+        </div>
+        <div id="admFeedback" class="feedback-banner"></div>
+        <div id="adminTabBody"></div>
+      `;
+      renderAdminTabBody();
+    }
+
+    function switchAdminTab(tab) {
+      adminTab = tab;
+      renderAdminPanel();
+    }
+
+    function renderAdminTabBody() {
+      const el = document.getElementById("adminTabBody");
+      if (adminTab === "identidade") {
+        const t = state.theme || DEFAULT_DATA.theme;
+        el.innerHTML = `
+          <div class="box-sec">
+            <strong>Textos da vitrine e finalização</strong>
+            <label for="fPageTitle">Título na aba do navegador</label>
+            <input type="text" id="fPageTitle" value="${escapeAttr(state.pageTitle)}" />
+            <label for="fBrandName">Nome da marca no topo</label>
+            <input type="text" id="fBrandName" value="${escapeAttr(state.brandName)}" />
+            <label for="fBrandSub">Subtítulo</label>
+            <input type="text" id="fBrandSub" value="${escapeAttr(state.brandSub)}" />
+            <label for="fHeroTag">Etiqueta do banner</label>
+            <input type="text" id="fHeroTag" value="${escapeAttr(state.heroTag)}" />
+            <label for="fHeroTitle">Título do banner</label>
+            <input type="text" id="fHeroTitle" value="${escapeAttr(state.heroTitle)}" />
+            <label for="fHeroDesc">Descrição do banner</label>
+            <textarea id="fHeroDesc" rows="2">${escapeHtml(state.heroDesc)}</textarea>
+            <label for="fHeroBtn">Texto do botão do banner</label>
+            <input type="text" id="fHeroBtn" value="${escapeAttr(state.heroBtn)}" />
+            <label for="fCatTitle">Título do catálogo</label>
+            <input type="text" id="fCatTitle" value="${escapeAttr(state.catTitle)}" />
+            <label for="fReceiptTitle">Título da tela de finalização do pedido</label>
+            <input type="text" id="fReceiptTitle" value="${escapeAttr(state.receiptTitle)}" />
+            <label for="fReceiptMsg">Aviso de confirmação por e-mail após o pedido</label>
+            <textarea id="fReceiptMsg" rows="2">${escapeHtml(state.receiptMessage)}</textarea>
+            <label for="fSupportBtn">Texto do botão de dúvidas no WhatsApp</label>
+            <input type="text" id="fSupportBtn" value="${escapeAttr(state.supportBtnLabel)}" />
+            <label for="fSupportMsg">Mensagem inicial enviada no WhatsApp de dúvidas</label>
+            <input type="text" id="fSupportMsg" value="${escapeAttr(state.supportWaMessage)}" />
+            <label for="fFooter">Rodapé</label>
+            <input type="text" id="fFooter" value="${escapeAttr(state.footerText)}" />
+          </div>
+
+          <div class="box-sec">
+            <strong>Cores da marca</strong>
+            <div class="color-grid">
+              <div>
+                <label for="cBg">Fundo</label>
+                <input type="color" id="cBg" value="${escapeAttr(t.bg)}" />
+              </div>
+              <div>
+                <label for="cCard">Cartões</label>
+                <input type="color" id="cCard" value="${escapeAttr(t.card)}" />
+              </div>
+              <div>
+                <label for="cInk">Marrom café</label>
+                <input type="color" id="cInk" value="${escapeAttr(t.ink)}" />
+              </div>
+              <div>
+                <label for="cGold">Dourado</label>
+                <input type="color" id="cGold" value="${escapeAttr(t.gold)}" />
+              </div>
+            </div>
+          </div>
+
+          <button type="button" class="btn" style="width: 100%;" onclick="saveIdentityAndTheme()">Salvar identidade e textos</button>
+        `;
+      } else if (adminTab === "produtos") {
+        const folderOptions = state.folders.map((f) => `<option value="${escapeAttr(f)}">${escapeHtml(f)}</option>`).join("");
+        el.innerHTML = `
+          <div class="box-sec">
+            <strong>Pastas / Coleções</strong>
+            <div style="font-size: 0.78rem; color: var(--muted); margin-top: 2px;">Pastas atuais: ${state.folders.map(escapeHtml).join(" • ")}</div>
+            <label for="newFolderName">Nova pasta (ex.: Kits Presente, Essências)</label>
+            <div class="row" style="margin-top: 4px;">
+              <input type="text" id="newFolderName" placeholder="Nome da pasta" style="flex: 1; margin: 0;" />
+              <button type="button" class="btn-soft" onclick="addFolder()">Criar pasta</button>
+            </div>
+          </div>
+
+          <div class="box-sec">
+            <strong>Adicionar nova vela</strong>
+            <label for="npName">Nome da vela</label>
+            <input type="text" id="npName" placeholder="Ex.: Copo Patê — Lavanda" />
+            <label for="npFolder">Pasta / Coleção</label>
+            <select id="npFolder">${folderOptions}</select>
+            <label for="npPrice">Preço (R$)</label>
+            <input type="number" step="0.01" id="npPrice" value="38" />
+            <label for="npDesc">Descrição</label>
+            <input type="text" id="npDesc" value="100ml • Aroma de lavanda" />
+            <label for="npImg">Link da foto (URL)</label>
+            <input type="text" id="npImg" placeholder="https://..." />
+            <label for="npFile">Ou escolher foto da galeria</label>
+            <input type="file" id="npFile" accept="image/*" onchange="handleFileInputToField(this, 'npImg')" />
+            <label class="check-row">
+              <input type="checkbox" id="npSoldOut" />
+              <span>Criar já marcada como Esgotado</span>
+            </label>
+            <button type="button" class="btn" style="margin-top: 10px; width: 100%;" onclick="addProduct()">Adicionar vela</button>
+          </div>
+
+          <div style="font-size: 0.82rem; font-weight: 700; color: var(--muted); margin: 12px 0 8px;">
+            Velas cadastradas (toque no botão de status para ativar/desativar Esgotado):
+          </div>
+
+          ${state.products.map((p, idx) => {
+            const isSoldOut = Boolean(p.soldOut);
+            return `
+              <div class="box-sec">
+                <div class="row">
+                  <div>
+                    <strong>${escapeHtml(p.name)}</strong>
+                    <span class="status-pill ${isSoldOut ? "status-soldout-pill" : "status-paid"}" style="margin-left: 6px;">
+                      ${isSoldOut ? "Esgotado" : "Disponível"}
+                    </span>
+                  </div>
+                  <div class="row">
+                    <button type="button" class="btn-soft" onclick="quickToggleSoldOut(${idx})">
+                      ${isSoldOut ? "Marcar Disponível" : "Marcar Esgotado"}
+                    </button>
+                    <button type="button" class="btn-soft" onclick="deleteProduct(${idx})">Excluir</button>
+                  </div>
+                </div>
+
+                <label class="check-row">
+                  <input type="checkbox" id="epSoldOut${idx}" ${isSoldOut ? "checked" : ""} onchange="quickToggleSoldOut(${idx}, this.checked)" />
+                  <span>Exibir etiqueta "Esgotado" nesta vela</span>
+                </label>
+
+                <label for="epName${idx}">Nome</label>
+                <input type="text" id="epName${idx}" value="${escapeAttr(p.name)}" />
+                <label for="epFolder${idx}">Pasta</label>
+                <select id="epFolder${idx}">
+                  ${state.folders.map((f) => `<option value="${escapeAttr(f)}" ${p.folder === f ? "selected" : ""}>${escapeHtml(f)}</option>`).join("")}
+                </select>
+                <label for="epPrice${idx}">Preço (R$)</label>
+                <input type="number" step="0.01" id="epPrice${idx}" value="${p.price}" />
+                <label for="epDesc${idx}">Descrição</label>
+                <input type="text" id="epDesc${idx}" value="${escapeAttr(p.desc)}" />
+                <label for="epImg${idx}">Foto 1 (URL ou galeria)</label>
+                <input type="text" id="epImg${idx}" value="${escapeAttr((p.views && p.views[0] && p.views[0].src) || "")}" />
+                <input type="file" accept="image/*" onchange="handleFileInputToField(this, 'epImg${idx}')" />
+              </div>
+            `;
+          }).join("")}
+
+          <button type="button" class="btn" style="width: 100%;" onclick="saveProducts()">Salvar alterações nas velas</button>
+        `;
+      } else if (adminTab === "pagamento") {
+        const ec = state.emailConfig || DEFAULT_DATA.emailConfig;
+        el.innerHTML = `
+          <div class="box-sec">
+            <strong>Pagamento &amp; WhatsApp (apenas dúvidas)</strong>
+            <label for="fWa">WhatsApp para dúvidas (com DDD e 55, ex.: 5519999999999)</label>
+            <input type="text" id="fWa" value="${escapeAttr(state.whatsapp)}" />
+            <label for="fPixFav">Favorecido Pix</label>
+            <input type="text" id="fPixFav" value="${escapeAttr(state.pixFav)}" />
+            <label for="fPixKey">Chave Pix</label>
+            <input type="text" id="fPixKey" value="${escapeAttr(state.pixKey)}" />
+            <label for="fOrderNum">Próximo número de pedido (ex.: 101 gera #CL-101)</label>
+            <input type="number" id="fOrderNum" value="${Number(state.nextOrderNum) || 101}" />
+            <label for="fPass">Senha do painel oculto</label>
+            <input type="text" id="fPass" value="${escapeAttr(state.pass)}" />
+          </div>
+
+          <div class="box-sec">
+            <strong>E-mail automático após pagamento (EmailJS / Webhook)</strong>
+            <div style="font-size: 0.78rem; color: var(--muted); margin-top: 2px;">
+              Campos enviados: <code>to_email</code>, <code>customer_name</code>, <code>order_code</code>, <code>items_summary</code>, <code>total</code>, <code>delivery</code>.
+            </div>
+            <label for="fEmailProvider">Serviço de envio</label>
+            <select id="fEmailProvider">
+              <option value="emailjs" ${ec.provider === "emailjs" ? "selected" : ""}>EmailJS (recomendado e gratuito)</option>
+              <option value="webhook" ${ec.provider === "webhook" ? "selected" : ""}>Webhook / Endpoint JSON</option>
+            </select>
+            <label for="fEjsService">EmailJS — Service ID</label>
+            <input type="text" id="fEjsService" value="${escapeAttr(ec.emailjsServiceId || "")}" placeholder="service_..." />
+            <label for="fEjsTemplate">EmailJS — Template ID</label>
+            <input type="text" id="fEjsTemplate" value="${escapeAttr(ec.emailjsTemplateId || "")}" placeholder="template_..." />
+            <label for="fEjsPublic">EmailJS — Public Key</label>
+            <input type="text" id="fEjsPublic" value="${escapeAttr(ec.emailjsPublicKey || "")}" placeholder="public_key..." />
+            <label for="fEndpointUrl">URL do Webhook (apenas se escolher Webhook)</label>
+            <input type="text" id="fEndpointUrl" value="${escapeAttr(ec.endpointUrl || "")}" placeholder="https://..." />
+          </div>
+
+          <button type="button" class="btn" style="width: 100%;" onclick="savePaymentAndEmail()">Salvar configurações</button>
+        `;
+      } else {
+        if (!state.orders.length) {
+          el.innerHTML = `<div class="box-sec"><p style="margin: 0; color: var(--muted); font-size: 0.88rem;">Nenhum pedido finalizado no site ainda.</p></div>`;
+          return;
+        }
+
+        el.innerHTML = state.orders.map((ord) => {
+          const isPaid = ord.paymentStatus === "Pagamento confirmado";
+          return `
+            <div class="box-sec">
+              <div class="row">
+                <div>
+                  <span class="order-code">${escapeHtml(ord.code)}</span>
+                  <span style="font-size: 0.76rem; color: var(--muted); margin-left: 6px;">${escapeHtml(ord.createdAt || "")}</span>
+                </div>
+                <span class="status-pill ${isPaid ? "status-paid" : "status-pending"}">${escapeHtml(ord.paymentStatus)}</span>
+              </div>
+              <div style="font-size: 0.84rem; margin-top: 6px;">
+                <div><strong>Cliente:</strong> ${escapeHtml(ord.customerName)} • <strong>E-mail:</strong> ${escapeHtml(ord.customerEmail)}</div>
+                <div><strong>Itens:</strong> ${ord.items.map((i) => `${i.qty}x ${escapeHtml(i.name)}`).join(", ")}</div>
+                <div><strong>Pagamento:</strong> ${escapeHtml(ord.payment)} • <strong>Entrega:</strong> ${escapeHtml(ord.delivery)} • <strong>Total:</strong> ${formatBRL(ord.total)}</div>
+                <div style="font-size: 0.78rem; color: var(--muted); margin-top: 4px;">${escapeHtml(ord.emailStatusNote || "")}</div>
+              </div>
+              <div class="row" style="margin-top: 10px;">
+                <button type="button" class="btn" style="padding: 8px 13px; font-size: 0.78rem;" onclick="confirmPaymentAndSendEmail('${escapeAttr(ord.id)}')">
+                  ${isPaid ? "Reenviar e-mail de confirmação" : "Confirmar pagamento e enviar e-mail"}
+                </button>
+                <button type="button" class="btn-soft" onclick="openMailtoFallback('${escapeAttr(ord.id)}')">
+                  Abrir no app de e-mail
+                </button>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+    }
+
+    function quickToggleSoldOut(idx, forcedValue) {
+      const prod = state.products[idx];
+      if (!prod) return;
+      prod.soldOut = typeof forcedValue === "boolean" ? forcedValue : !prod.soldOut;
+      saveState();
+      renderGrid();
+      renderBag();
+      renderAdminTabBody();
+      showAdminBanner(`"${prod.name}" agora está como ${prod.soldOut ? "Esgotado" : "Disponível"}.`);
+    }
+
+    function handleFileInputToField(inputEl, targetInputId) {
+      const file = inputEl.files && inputEl.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const target = document.getElementById(targetInputId);
+        if (target && ev.target && typeof ev.target.result === "string") {
+          target.value = ev.target.result;
+          showAdminBanner("Foto carregada! Clique em salvar para aplicar.");
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function saveIdentityAndTheme() {
+      state.pageTitle = document.getElementById("fPageTitle").value.trim() || state.brandName;
+      state.brandName = document.getElementById("fBrandName").value.trim() || "Casa Lumea";
+      state.brandSub = document.getElementById("fBrandSub").value.trim();
+      state.heroTag = document.getElementById("fHeroTag").value.trim();
+      state.heroTitle = document.getElementById("fHeroTitle").value.trim();
+      state.heroDesc = document.getElementById("fHeroDesc").value.trim();
+      state.heroBtn = document.getElementById("fHeroBtn").value.trim() || "Ver velas";
+      state.catTitle = document.getElementById("fCatTitle").value.trim() || "Nossas Velas";
+      state.receiptTitle = document.getElementById("fReceiptTitle").value.trim() || "Pedido confirmado no site";
+      state.receiptMessage = document.getElementById("fReceiptMsg").value.trim();
+      state.supportBtnLabel = document.getElementById("fSupportBtn").value.trim() || "Falar no WhatsApp (Dúvidas)";
+      state.supportWaMessage = document.getElementById("fSupportMsg").value.trim();
+      state.footerText = document.getElementById("fFooter").value.trim();
+      state.theme = {
+        bg: document.getElementById("cBg").value,
+        card: document.getElementById("cCard").value,
+        ink: document.getElementById("cInk").value,
+        gold: document.getElementById("cGold").value
+      };
+      saveState();
+      applyTheme();
+      applyTexts();
+      showAdminBanner("Identidade e textos salvos!");
+    }
+
+    function addFolder() {
+      const name = document.getElementById("newFolderName").value.trim();
+      if (!name) {
+        showAdminBanner("Digite o nome da pasta.");
+        return;
+      }
+      if (!state.folders.includes(name)) state.folders.push(name);
+      saveState();
+      renderFolders();
+      renderAdminTabBody();
+      showAdminBanner(`Pasta "${name}" criada!`);
+    }
+
+    function addProduct() {
+      const name = document.getElementById("npName").value.trim();
+      if (!name) {
+        showAdminBanner("Digite o nome da vela.");
+        return;
+      }
+      const folder = document.getElementById("npFolder").value || state.folders[0] || "Coleção";
+      const price = parseFloat(document.getElementById("npPrice").value) || 0;
+      const desc = document.getElementById("npDesc").value.trim();
+      const src = document.getElementById("npImg").value.trim();
+      const soldOut = document.getElementById("npSoldOut").checked;
+
+      state.products.push({
+        id: "p_" + Date.now(),
+        folder,
+        name,
+        price,
+        desc,
+        soldOut,
+        views: [
+          { label: "Lateral + Tampa", src },
+          { label: "Vista Superior", src: "" }
+        ]
+      });
+      saveState();
+      renderFolders();
+      renderGrid();
+      renderAdminTabBody();
+      showAdminBanner("Nova vela adicionada!");
+    }
+
+    function deleteProduct(idx) {
+      state.products.splice(idx, 1);
+      saveState();
+      renderFolders();
+      renderGrid();
+      renderAdminTabBody();
+      showAdminBanner("Vela excluída.");
+    }
+
+    function saveProducts() {
+      state.products.forEach((p, idx) => {
+        const nEl = document.getElementById("epName" + idx);
+        if (!nEl) return;
+        p.name = nEl.value.trim() || p.name;
+        p.folder = document.getElementById("epFolder" + idx).value;
+        p.price = parseFloat(document.getElementById("epPrice" + idx).value) || 0;
+        p.desc = document.getElementById("epDesc" + idx).value.trim();
+        const soldOutEl = document.getElementById("epSoldOut" + idx);
+        if (soldOutEl) p.soldOut = soldOutEl.checked;
+        const imgSrc = document.getElementById("epImg" + idx).value.trim();
+        if (!Array.isArray(p.views) || !p.views.length) {
+          p.views = [{ label: "Lateral + Tampa", src: imgSrc }, { label: "Vista Superior", src: "" }];
+        } else {
+          p.views[0].src = imgSrc;
+        }
+      });
+      saveState();
+      renderFolders();
+      renderGrid();
+      renderBag();
+      showAdminBanner("Velas e status salvos!");
+    }
+
+    function savePaymentAndEmail() {
+      state.whatsapp = document.getElementById("fWa").value.trim();
+      state.pixFav = document.getElementById("fPixFav").value.trim() || "Casa Lumea";
+      state.pixKey = document.getElementById("fPixKey").value.trim();
+      const nextNum = parseInt(document.getElementById("fOrderNum").value, 10);
+      if (!Number.isNaN(nextNum) && nextNum > 0) {
+        state.nextOrderNum = nextNum;
+        state.lastOrderCode = formatOrderCode(nextNum);
+      }
+      const newPass = document.getElementById("fPass").value.trim();
+      if (newPass) state.pass = newPass;
+
+      state.emailConfig = {
+        provider: document.getElementById("fEmailProvider").value,
+        endpointUrl: document.getElementById("fEndpointUrl").value.trim(),
+        emailjsServiceId: document.getElementById("fEjsService").value.trim(),
+        emailjsTemplateId: document.getElementById("fEjsTemplate").value.trim(),
+        emailjsPublicKey: document.getElementById("fEjsPublic").value.trim()
+      };
+
+      saveState();
+      applyTexts();
+      showAdminBanner("Configurações de pagamento e e-mail salvas!");
+    }
+
+    function escapeHtml(s) {
+      return String(s ?? "").replace(/[&<>"']/g, (c) => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      }[c]));
+    }
+
+    function escapeAttr(s) {
+      return escapeHtml(s).replace(/`/g, "&#96;");
+    }
+
+    /* Inicialização */
+    applyTheme();
+    applyTexts();
+    renderFolders();
+    renderGrid();
+    renderBag();
+    renderPayBox();
+  </script>
+</body>
+</html>
+```
